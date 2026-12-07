@@ -64,29 +64,24 @@
 
         <nav aria-label="閱讀方向" id="primaryNav" class="flex items-center gap-1"></nav>
 
-        <div class="flex items-center gap-1.5 sm:gap-2">
-          <div class="relative hidden sm:block w-36">
-            <svg class="w-3.5 h-3.5 text-faint absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-            <input id="globalSearchInput" type="search" autocomplete="off" placeholder="搜尋..."
-              class="w-full pl-8 pr-5 py-1 text-xs bg-canvas border border-line rounded-lg focus:outline-none focus:border-accent-700" />
-            <button id="clearSearchBtn" type="button" aria-label="清除" class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 text-faint hover:text-ink">×</button>
-          </div>
-          <button id="mobileSearchToggleBtn" type="button" aria-label="展開搜尋" class="sm:hidden p-1.5 rounded-lg text-sub hover:text-ink border border-line bg-white">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <div class="flex items-center gap-1.5">
+          <button id="searchToggleBtn" type="button" aria-label="展開搜尋" aria-expanded="false"
+            class="p-1.5 rounded-lg text-faint hover:text-ink hover:bg-canvas transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
           </button>
-          <button id="openBoundaryBtn" type="button" class="px-2 py-1 text-xs text-faint hover:text-ink">界線</button>
-          <button id="openScratchpadBtn" type="button" class="px-2.5 py-1 text-xs text-sub hover:text-ink border border-line rounded-lg bg-white inline-flex items-center gap-1">
-            <span>筆記</span><span id="scratchpadCountBadge" class="text-[10px] text-faint">0</span>
+          <button id="openBoundaryBtn" type="button" class="px-2 py-1 text-xs text-faint hover:text-ink">使用界線</button>
+          <button id="openScratchpadBtn" type="button" class="px-2 py-1 text-xs text-faint hover:text-ink inline-flex items-center gap-1">
+            <span>筆記</span><span id="scratchpadCountBadge" class="text-[10px] opacity-75">0</span>
           </button>
         </div>
       </div>
-      <!-- Expandable Mobile Search Bar -->
-      <div id="mobileSearchBar" class="hidden sm:hidden pb-2.5">
-        <div class="relative">
-          <svg class="w-3.5 h-3.5 text-faint absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-          <input id="mobileSearchInput" type="search" autocomplete="off" placeholder="搜尋活動、困難或介入方法..."
-            class="w-full pl-8 pr-7 py-1.5 text-xs bg-canvas border border-line rounded-lg focus:outline-none focus:border-accent-700" />
-          <button id="mobileClearSearchBtn" type="button" aria-label="清除" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-faint hover:text-ink">×</button>
+      <!-- On-Demand Collapsible Search Bar (Desktop & Mobile) -->
+      <div id="collapsibleSearchBar" class="hidden pb-2.5">
+        <div class="relative max-w-md ml-auto">
+          <svg class="w-3.5 h-3.5 text-faint absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input id="globalSearchInput" type="search" autocomplete="off" placeholder="搜尋活動、困難或介入方法..."
+            class="w-full pl-8 pr-7 py-1.5 text-sm bg-canvas border border-line rounded-lg focus:outline-none focus:border-accent-700" />
+          <button id="clearSearchBtn" type="button" aria-label="清除" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-faint hover:text-ink px-1">×</button>
         </div>
       </div>
     </div>
@@ -95,20 +90,52 @@
   <!-- Main Workspace -->
   <main id="mainContent" class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8"></main>
 
-  <!-- Official V1.0 Footer -->
+  <!-- Official V1.0 Footer + Single Quiet Brand Resource Area -->
   <footer class="border-t border-line bg-white mt-16">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 space-y-3 text-xs text-sub">
-      <div class="flex flex-wrap items-baseline justify-between gap-2">
-        <div class="font-bold text-ink">吱吱復健｜職能治療臨床思考地圖・中風後的生活重建</div>
-        <div class="text-faint">V1.0・2026 年 12 月</div>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-8 text-xs text-sub">
+      <!-- Professional Notice -->
+      <div class="space-y-2.5">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div class="font-bold text-ink text-sm">中風後的生活重建｜職能治療臨床思考地圖</div>
+          <div class="text-faint">V1.0・2026 年 12 月</div>
+        </div>
+        <p class="text-faint leading-relaxed">本工具提供成人中風職能治療的臨床知識整理、專業學習及介入構想；屬公開初版（尚未完成逐條同儕實證審查），相關方法仍須依個別評估與實際情境調整，非正式量表、診斷工具或個別處方。</p>
+        <div class="flex flex-wrap items-center gap-4 pt-1 text-sub">
+          <button id="footerResourcesBtn" type="button" class="hover:text-accent-700 underline decoration-line underline-offset-4">專業資料與審閱</button>
+          <button id="footerBoundaryBtn" type="button" class="hover:text-accent-700 underline decoration-line underline-offset-4">使用界線</button>
+          <button id="footerVersionBtn" type="button" class="hover:text-accent-700 underline decoration-line underline-offset-4">版本與審閱資訊</button>
+        </div>
       </div>
-      <p class="text-faint leading-relaxed">本工具提供成人中風職能治療的臨床知識整理、專業學習及介入構想；屬公開初版（尚未完成逐條同儕實證審查），相關方法仍須依個別評估與實際情境調整，非正式量表、診斷工具或個別處方。</p>
-      <div class="flex flex-wrap items-center gap-4 pt-1 text-sub">
-        <button id="footerResourcesBtn" type="button" class="hover:text-accent-700">專業依據</button>
-        <span class="text-line">|</span>
-        <button id="footerBoundaryBtn" type="button" class="hover:text-accent-700">使用界線</button>
-        <span class="text-line">|</span>
-        <button id="footerVersionBtn" type="button" class="hover:text-accent-700">版本與審閱資訊</button>
+
+      <!-- Sole Brand Extended Resources Area (Quiet, Footer-Only) -->
+      <div class="pt-6 border-t border-line space-y-4">
+        <div class="text-xs font-bold text-sub">吱吱復健｜楊昀霖 職能治療師</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs">
+          <div class="space-y-2">
+            <div class="font-semibold text-ink">實用懶人包與課程</div>
+            <ul class="space-y-1.5 text-sub">
+              <li><a href="https://reliveot.github.io/stroke-rehab-guide/" target="_blank" rel="noopener noreferrer" class="hover:text-accent-700 hover:underline">中風復健攻略（懶人包） ↗</a></li>
+              <li><a href="https://reliveot.github.io/parkinsons-rehab-guide/" target="_blank" rel="noopener noreferrer" class="hover:text-accent-700 hover:underline">帕金森氏症生活復健指南 ↗</a></li>
+              <li><a href="https://reliveot.github.io/stroke-hand-course/" target="_blank" rel="noopener noreferrer" class="hover:text-accent-700 hover:underline">手功能五階段線上課程 ↗</a></li>
+              <li><a href="https://reurl.cc/a5vNvY" target="_blank" rel="noopener noreferrer" class="hover:text-accent-700 hover:underline">出版書籍《中風復健這樣做》 ↗</a></li>
+            </ul>
+          </div>
+          <div class="space-y-2">
+            <div class="font-semibold text-ink">3D 列印手部練習工具</div>
+            <ul class="space-y-1.5 text-sub">
+              <li><a href="https://shopee.tw/peter72401" target="_blank" rel="noopener noreferrer" class="hover:text-accent-700 hover:underline">練習工具與蝦皮賣場 ↗</a></li>
+              <li><a href="https://www.youtube.com/@reliveOT/videos" target="_blank" rel="noopener noreferrer" class="hover:text-accent-700 hover:underline">免費操作示範影片清單 ↗</a></li>
+            </ul>
+          </div>
+          <div class="space-y-2">
+            <div class="font-semibold text-ink">聯絡與交流社群</div>
+            <ul class="space-y-1.5 text-sub">
+              <li><a href="https://lin.ee/4HnOdD4" target="_blank" rel="noopener noreferrer" class="hover:text-accent-700 hover:underline">LINE 聯絡我（一對一諮詢／北部到府復能） ↗</a></li>
+              <li><a href="https://reliveot.github.io/card" target="_blank" rel="noopener noreferrer" class="hover:text-accent-700 hover:underline">完整電子名片與所有社群 ↗</a></li>
+              <li><a href="https://relive.tw/" target="_blank" rel="noopener noreferrer" class="hover:text-accent-700 hover:underline">吱吱復健部落格 ↗</a></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   </footer>
@@ -738,13 +765,13 @@
       // =========================================================================
       const NAV_ITEMS = [
         { id: 'LIFE', label: '看生活' },
-        { id: 'ACTIVITY', label: '看活動' },
+        { id: 'ACTIVITY_BROWSE', label: '看活動' },
         { id: 'METHODS', label: '學方法' }
       ];
 
       function renderNav() {
         document.getElementById('primaryNav').innerHTML = NAV_ITEMS.map(item => {
-          const active = state.activeView === item.id;
+          const active = state.activeView === item.id || (item.id === 'ACTIVITY_BROWSE' && state.activeView === 'ACTIVITY');
           return `<button type="button" data-nav-view="${item.id}"
             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors ${active ? 'bg-accent-50 text-accent-800 font-bold' : 'text-sub hover:text-ink hover:bg-canvas'}">
             ${item.label}
@@ -754,13 +781,14 @@
 
       
       function getCurrentViewLabel() {
+        if (state.activeView === 'ACTIVITY_BROWSE') return '看活動';
         if (state.activeView === 'ACTIVITY') return (NODE_MAP[state.activityId] || {}).title || '活動';
         if (state.activeView === 'METHODS') {
           const m = METHOD_TOOLBOX.find(x => x.key === state.selectedMethodKey);
           return m ? `學方法・${m.title}` : '學方法';
         }
         if (state.activeView === 'LIFE') return '看生活';
-        if (state.activeView === 'RESOURCES') return '延伸資源';
+        if (state.activeView === 'RESOURCES') return '專業資料與審閱';
         return '首頁';
       }
 
@@ -787,6 +815,7 @@
           openDetails: captureOpenDetails()
         });
         if (state.navStack.length > 15) state.navStack.shift();
+        try { window.history.pushState({ otNav: state.navStack.length }, '', window.location.href); } catch (e) {}
       }
 
       function popNavSnapshot() {
@@ -837,6 +866,7 @@
         switch (state.activeView) {
           case 'HOME': el.innerHTML = renderHome(); break;
           case 'LIFE': el.innerHTML = backBar + renderLifeView(); break;
+          case 'ACTIVITY_BROWSE': el.innerHTML = backBar + renderActivityBrowseView(); break;
           case 'ACTIVITY': el.innerHTML = backBar + renderActivityView(); break;
           case 'METHODS': el.innerHTML = backBar + renderMethodsView(); break;
           case 'RESOURCES': el.innerHTML = backBar + renderResourcesView(); break;
@@ -850,7 +880,7 @@
         return `
           <div class="space-y-9">
             <section class="space-y-2">
-              <div class="text-xs font-medium text-accent-700">吱吱復健｜職能治療臨床思考地圖</div>
+              <div class="text-xs font-medium text-accent-700">職能治療臨床思考地圖</div>
               <h1 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">中風後的生活重建</h1>
               <p class="text-sm sm:text-[15px] text-sub">拓展生活目標、深化活動分析、增加介入的可能性。三個方向彼此相通，可從任一處開始閱讀，無須依固定順序。</p>
             </section>
@@ -894,7 +924,7 @@
                     ].map(x => `<button type="button" data-open-act="${x.id}" class="px-2.5 py-1 rounded-md bg-canvas border border-line quiet-hover text-xs text-ink">${x.label}</button>`).join('')}
                   </div>
                 </div>
-                <button type="button" data-nav-view="ACTIVITY" class="text-left text-xs font-semibold text-accent-700 hover:underline pt-3 border-t border-line">看活動分析 →</button>
+                <button type="button" data-nav-view="ACTIVITY_BROWSE" class="text-left text-xs font-semibold text-accent-700 hover:underline pt-3 border-t border-line">瀏覽全部活動 →</button>
               </div>
 
               <!-- 3. 學方法 -->
@@ -926,7 +956,7 @@
 
             <!-- Quiet Supporting Resources Line -->
             <section class="pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3 text-xs">
-              <span class="text-faint">延伸資源</span>
+              <span class="text-faint">專業資料與審閱</span>
               <div class="flex flex-wrap items-center gap-4 text-sub">
                 <button type="button" data-res-jump="theory" class="hover:text-accent-700">專業理論</button>
                 <button type="button" data-res-jump="assessment" class="hover:text-accent-700">評量工具</button>
@@ -1020,16 +1050,23 @@
                         </div>
                         <svg class="w-4 h-4 text-faint shrink-0 transition-transform ${open ? 'rotate-180 text-accent-700' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
                       </button>
-                      ${open ? `
-                        <div class="px-5 pb-5 pt-3 border-t border-line bg-canvas/40 flex flex-wrap gap-2">
-                          ${acts.map(a => `
-                            <button type="button" data-open-act="${esc(a.id)}"
-                              class="px-3 py-1.5 rounded-lg bg-white border ${DEEP_ACTIVITIES[a.id] ? 'border-accent-200 text-accent-800 font-medium' : 'border-line text-ink'} quiet-hover text-xs">
-                              ${esc(a.title)}
-                            </button>
-                          `).join('')}
-                        </div>
-                      ` : ''}
+                      <div class="px-5 pb-4 pt-2 border-t border-line/70 bg-canvas/30 flex flex-wrap items-center gap-2">
+                        ${(open ? acts : acts.slice(0, 4)).map(a => `
+                          <button type="button" data-open-act="${esc(a.id)}"
+                            class="px-3 py-1.5 rounded-lg bg-white border border-line quiet-hover text-sm text-ink">
+                            ${esc(a.title)} →
+                          </button>
+                        `).join('')}
+                        ${!open && acts.length > 4 ? `
+                          <button type="button" data-toggle-life-dom="${esc(d.id)}" class="text-xs font-semibold text-accent-700 hover:underline px-2 py-1">
+                            展開其餘 ${acts.length - 4} 項 ▾
+                          </button>
+                        ` : (open && acts.length > 4 ? `
+                          <button type="button" data-toggle-life-dom="${esc(d.id)}" class="text-xs text-faint hover:text-ink px-2 py-1">
+                            收合清單 ▴
+                          </button>
+                        ` : '')}
+                      </div>
                     </article>
                   `;
                 }).join('')}
@@ -1064,6 +1101,76 @@
       }
 
       // --- 2. 「看活動」: 5 Fixed Angles on ONE Page (Inline Expand, Zero Tab Hopping!) ---
+      
+      function renderActivityBrowseView() {
+        const domains = BY_TYPE.domain || [];
+        const allActs = BY_TYPE.activity || [];
+        const popularIds = ['L13', 'L11', 'L08', 'L07', 'L10', 'L14', 'L16', 'L20', 'L30', 'L36', 'L47'];
+        return `
+          <div class="space-y-7">
+            <div class="space-y-1.5">
+              <div class="text-xs font-bold text-accent-700">看活動</div>
+              <h2 class="text-xl sm:text-2xl font-bold text-ink">這件事情還可以怎麼做、怎麼練？</h2>
+              <p class="text-sm sm:text-[15px] text-sub leading-7">依五個生活範圍瀏覽全部 55 項生活活動，或從常見活動直接開始閱讀。</p>
+            </div>
+
+            <!-- Popular Activities Quick Row -->
+            <div class="bg-card rounded-2xl border border-line p-5 space-y-2.5">
+              <div class="text-xs font-bold text-faint">常用活動</div>
+              <div class="flex flex-wrap gap-2">
+                ${popularIds.map(id => NODE_MAP[id] ? `
+                  <button type="button" data-open-act="${esc(id)}"
+                    class="px-3 py-1.5 rounded-lg bg-canvas border border-line quiet-hover text-sm text-ink font-medium">
+                    ${esc(NODE_MAP[id].title)} →
+                  </button>
+                ` : '').join('')}
+              </div>
+            </div>
+
+            <!-- Browse by 5 Life Ranges (Featured examples visible + expandable full group list) -->
+            <div class="space-y-3">
+              ${domains.map(d => {
+                const acts = allActs.filter(a => a.domain === d.id);
+                const preview = acts.slice(0, 5);
+                const rest = acts.slice(5);
+                return `
+                  <section class="bg-card rounded-2xl border border-line p-5 space-y-3">
+                    <div class="space-y-0.5">
+                      <h3 class="text-base font-bold text-ink">${esc(d.title)}</h3>
+                      <p class="text-xs sm:text-sm text-sub">${esc(d.content)}</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                      ${preview.map(a => `
+                        <button type="button" data-open-act="${esc(a.id)}"
+                          class="px-3 py-1.5 rounded-lg bg-canvas border border-line quiet-hover text-sm text-ink">
+                          ${esc(a.title)} →
+                        </button>
+                      `).join('')}
+                    </div>
+                    ${rest.length ? `
+                      <details class="pt-1">
+                        <summary class="cursor-pointer text-xs font-semibold text-accent-700 hover:underline select-none inline-flex items-center gap-1">
+                          <span>展開同組其餘 ${rest.length} 項活動</span>
+                          <span class="chev">▾</span>
+                        </summary>
+                        <div class="pt-3 flex flex-wrap gap-2">
+                          ${rest.map(a => `
+                            <button type="button" data-open-act="${esc(a.id)}"
+                              class="px-3 py-1.5 rounded-lg bg-canvas border border-line quiet-hover text-sm text-ink">
+                              ${esc(a.title)} →
+                            </button>
+                          `).join('')}
+                        </div>
+                      </details>
+                    ` : ''}
+                  </section>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
       function renderActivityView() {
         const act = NODE_MAP[state.activityId] || NODE_MAP['L13'] || (BY_TYPE.activity || [])[0];
         const deep = DEEP_ACTIVITIES[act.id] || null;
@@ -1103,13 +1210,23 @@
               </div>
 
               ${state.activityPickerOpen ? `
-                <div class="pt-3 border-t border-line max-h-48 overflow-y-auto flex flex-wrap gap-1.5">
-                  ${(BY_TYPE.activity || []).map(a => `
-                    <button type="button" data-open-act="${esc(a.id)}"
-                      class="px-2.5 py-1 rounded-md border text-xs ${a.id === act.id ? 'bg-accent-700 text-white border-accent-700' : 'bg-canvas text-ink border-line quiet-hover'}">
-                      ${esc(a.title)}${DEEP_ACTIVITIES[a.id] ? ' ★' : ''}
-                    </button>
-                  `).join('')}
+                <div class="pt-3 border-t border-line max-h-64 overflow-y-auto space-y-3">
+                  ${(BY_TYPE.domain || []).map(d => {
+                    const groupActs = (BY_TYPE.activity || []).filter(a => a.domain === d.id);
+                    return `
+                      <div class="space-y-1.5">
+                        <div class="text-[11px] font-bold text-faint">${esc(d.title)}</div>
+                        <div class="flex flex-wrap gap-1.5">
+                          ${groupActs.map(a => `
+                            <button type="button" data-open-act="${esc(a.id)}"
+                              class="px-2.5 py-1 rounded-md border text-xs ${a.id === act.id ? 'bg-accent-700 text-white border-accent-700' : 'bg-canvas text-ink border-line quiet-hover'}">
+                              ${esc(a.title)}
+                            </button>
+                          `).join('')}
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
                 </div>
               ` : ''}
 
@@ -1136,10 +1253,20 @@
               </div>
             </section>
 
-            <!-- FIVE FIXED ANGLES ON ONE PAGE (Inline <details>, no tab switching!) -->
-            <div class="space-y-3">
+            <!-- Section Jump Bar (段落定位) -->
+            <div class="flex flex-wrap items-center gap-2 text-xs text-sub px-1">
+              <span class="text-faint">段落定位：</span>
+              <a href="#act-sec-01" class="hover:text-accent-700 underline decoration-line underline-offset-4">01 組成</a>
+              <a href="#act-sec-02" class="hover:text-accent-700 underline decoration-line underline-offset-4">02 觀察</a>
+              <a href="#act-sec-03" class="hover:text-accent-700 underline decoration-line underline-offset-4">03 完成方式</a>
+              <a href="#act-sec-04" class="hover:text-accent-700 underline decoration-line underline-offset-4">04 訓練</a>
+              <a href="#act-sec-05" class="hover:text-accent-700 underline decoration-line underline-offset-4">05 分級</a>
+            </div>
+
+            <!-- FIVE FIXED ANGLES ON ONE PAGE (Comfortable long-form reading, freely expandable/collapsible) -->
+            <div class="space-y-4">
               <!-- 01 活動組成 -->
-              <details open data-sec-id="sec01" class="bg-card rounded-2xl border border-line overflow-hidden">
+              <details open id="act-sec-01" data-sec-id="sec01" class="bg-card rounded-2xl border border-line overflow-hidden scroll-mt-20">
                 <summary class="px-5 py-4 cursor-pointer flex items-center justify-between gap-3 hover:bg-canvas/50 select-none">
                   <div class="flex items-baseline gap-3">
                     <span class="text-xs font-mono font-bold text-accent-700">01</span>
@@ -1161,7 +1288,7 @@
               </details>
 
               <!-- 02 臨床觀察 -->
-              <details open data-sec-id="sec02" class="bg-card rounded-2xl border border-line overflow-hidden">
+              <details open id="act-sec-02" data-sec-id="sec02" class="bg-card rounded-2xl border border-line overflow-hidden scroll-mt-20">
                 <summary class="px-5 py-4 cursor-pointer flex items-center justify-between gap-3 hover:bg-canvas/50 select-none">
                   <div class="flex items-baseline gap-3">
                     <span class="text-xs font-mono font-bold text-accent-700">02</span>
@@ -1188,7 +1315,7 @@
               </details>
 
               <!-- 03 完成方式 -->
-              <details ${deep ? 'open' : ''} data-sec-id="sec03" class="bg-card rounded-2xl border border-line overflow-hidden">
+              <details open id="act-sec-03" data-sec-id="sec03" class="bg-card rounded-2xl border border-line overflow-hidden scroll-mt-20">
                 <summary class="px-5 py-4 cursor-pointer flex items-center justify-between gap-3 hover:bg-canvas/50 select-none">
                   <div class="flex items-baseline gap-3">
                     <span class="text-xs font-mono font-bold text-accent-700">03</span>
@@ -1216,7 +1343,7 @@
               </details>
 
               <!-- 04 訓練設計 -->
-              <details data-sec-id="sec04" class="bg-card rounded-2xl border border-line overflow-hidden">
+              <details open id="act-sec-04" data-sec-id="sec04" class="bg-card rounded-2xl border border-line overflow-hidden scroll-mt-20">
                 <summary class="px-5 py-4 cursor-pointer flex items-center justify-between gap-3 hover:bg-canvas/50 select-none">
                   <div class="flex items-baseline gap-3">
                     <span class="text-xs font-mono font-bold text-accent-700">04</span>
@@ -1243,7 +1370,7 @@
               </details>
 
               <!-- 05 分級與調整 -->
-              <details data-sec-id="sec05" class="bg-card rounded-2xl border border-line overflow-hidden">
+              <details open id="act-sec-05" data-sec-id="sec05" class="bg-card rounded-2xl border border-line overflow-hidden scroll-mt-20">
                 <summary class="px-5 py-4 cursor-pointer flex items-center justify-between gap-3 hover:bg-canvas/50 select-none">
                   <div class="flex items-baseline gap-3">
                     <span class="text-xs font-mono font-bold text-accent-700">05</span>
@@ -1267,10 +1394,35 @@
                       可獨立調整姿勢支撐、工具介面、距離高度、提示層級與協助量，不必同步提高所有難度。
                     </div>
                   `}
-                  <div class="text-[11px] text-faint">協助程度（0 完全協助～5 無需他人協助）僅作單項活動紀錄，不宜跨活動加總或換算正式量表。</div>
+                  <div class="text-xs text-faint">協助程度（0 完全協助～5 無需他人協助）僅作單項活動紀錄，不宜跨活動加總或換算正式量表。</div>
                 </div>
               </details>
             </div>
+
+            <!-- Concrete Cross-Reading Questions (1-3 Natural Next Steps) -->
+            <section class="bg-card rounded-2xl border border-line p-5 space-y-3">
+              <div class="text-xs font-bold text-faint">換個角度繼續閱讀</div>
+              <div class="space-y-2 text-sm">
+                <div>
+                  <button type="button" data-jump-method="${deep && deep.training && deep.training[0] ? deep.training[0].methodKey : 'change_env__0'}"
+                    class="text-left text-accent-800 hover:underline font-medium">
+                    如果想從環境適配、分級或介入技術切入「${esc(act.title)}」，有哪些方法可以並用？ →
+                  </button>
+                </div>
+                <div>
+                  <button type="button" data-jump-method="change_participation__0"
+                    class="text-left text-accent-800 hover:underline font-medium">
+                    如果目前身體能力仍受限，如何先讓本人在「${esc(act.title)}」中保有選擇權與部分參與？ →
+                  </button>
+                </div>
+                <div>
+                  <button type="button" data-open-act="${act.domain === 'A01' ? 'L13' : 'L02'}"
+                    class="text-left text-accent-800 hover:underline font-medium">
+                    ${act.domain === 'A01' ? '想看自主參與如何落實到具體自理活動（例如洗澡）？ →' : '想先從日常「選擇衣物與餐點」打開本人的主動參與？ →'}
+                  </button>
+                </div>
+              </div>
+            </section>
           </div>
         `;
       }
@@ -1371,7 +1523,7 @@
         return `
           <div class="space-y-6">
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <h2 class="text-xl font-bold text-ink">延伸資源</h2>
+              <h2 class="text-xl font-bold text-ink">專業資料與審閱</h2>
               <div class="flex flex-wrap gap-1">${tabs.map(t => `<button type="button" data-res-jump="${t.id}" class="px-3 py-1 rounded-lg text-xs border ${state.resTab === t.id ? 'bg-ink text-white border-ink' : 'bg-white text-sub border-line hover:text-ink'}">${t.label}</button>`).join('')}</div>
             </div>
 
@@ -1565,8 +1717,8 @@
       document.addEventListener('click', (e) => {
         const btn = e.target.closest('button, a');
         if (!btn) return;
-        if (btn.dataset.navView) { state.activeView = btn.dataset.navView; state.prevView = state.activeView; renderMain(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
-        if (btn.dataset.jumpLife) { state.lifeLens = 'LIFE5'; state.lifeExpandedDomain = btn.dataset.jumpLife; state.activeView = 'LIFE'; state.prevView = 'LIFE'; renderMain(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+        if (btn.dataset.navView) { if (state.activeView !== btn.dataset.navView) pushNavSnapshot(); state.activeView = btn.dataset.navView; state.prevView = state.activeView; renderMain(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+        if (btn.dataset.jumpLife) { pushNavSnapshot(); state.lifeLens = 'LIFE5'; state.lifeExpandedDomain = btn.dataset.jumpLife; state.activeView = 'LIFE'; state.prevView = 'LIFE'; renderMain(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
         if (btn.dataset.lifeLens) { state.lifeLens = btn.dataset.lifeLens; renderMain(); return; }
         if (btn.dataset.toggleLifeDom) { state.lifeExpandedDomain = state.lifeExpandedDomain === btn.dataset.toggleLifeDom ? null : btn.dataset.toggleLifeDom; renderMain(); return; }
         if (btn.dataset.lifeOtpf) { state.lifeOtpfFilter = btn.dataset.lifeOtpf; renderMain(); return; }
@@ -1599,7 +1751,7 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
           return;
         }
-        if (btn.dataset.resJump) { state.resTab = btn.dataset.resJump; state.activeView = 'RESOURCES'; state.prevView = 'RESOURCES'; renderMain(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+        if (btn.dataset.resJump) { if (state.activeView !== 'RESOURCES') pushNavSnapshot(); state.resTab = btn.dataset.resJump; state.activeView = 'RESOURCES'; state.prevView = 'RESOURCES'; renderMain(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
         if (btn.id === 'exitSearchBtn') {
           const si = document.getElementById('globalSearchInput');
           if (si) si.value = '';
@@ -1695,42 +1847,26 @@
       });
 
       
-      const mToggle = document.getElementById('mobileSearchToggleBtn');
-      const mBar = document.getElementById('mobileSearchBar');
-      const mInput = document.getElementById('mobileSearchInput');
-      const mClear = document.getElementById('mobileClearSearchBtn');
-      if (mToggle && mBar && mInput) {
-        mToggle.addEventListener('click', () => {
-          mBar.classList.toggle('hidden');
-          if (!mBar.classList.contains('hidden')) mInput.focus();
+      const sToggle = document.getElementById('searchToggleBtn');
+      const sBar = document.getElementById('collapsibleSearchBar');
+      if (sToggle && sBar && si) {
+        sToggle.addEventListener('click', () => {
+          const isHidden = sBar.classList.toggle('hidden');
+          sToggle.setAttribute('aria-expanded', String(!isHidden));
+          if (!isHidden) si.focus();
         });
-        mInput.addEventListener('input', () => {
-          state.searchQuery = mInput.value;
-          if (si) si.value = mInput.value;
-          if (state.searchQuery.trim()) {
-            mClear.classList.remove('hidden');
-            if (cb) cb.classList.remove('hidden');
-            if (state.activeView !== 'SEARCH') state.prevView = state.activeView;
-            state.activeView = 'SEARCH';
-          } else {
-            mClear.classList.add('hidden');
-            if (cb) cb.classList.add('hidden');
-            state.activeView = state.prevView || 'HOME';
-          }
-          renderMain();
-        });
-        if (mClear) {
-          mClear.addEventListener('click', () => {
-            mInput.value = '';
-            if (si) si.value = '';
-            state.searchQuery = '';
-            mClear.classList.add('hidden');
-            if (cb) cb.classList.add('hidden');
-            state.activeView = state.prevView || 'HOME';
-            renderMain();
-          });
-        }
       }
+
+      // Browser Back/Forward support synchronized with navStack
+      window.addEventListener('popstate', () => {
+        if (state.navStack.length) {
+          popNavSnapshot();
+        } else if (state.activeView !== 'HOME') {
+          state.activeView = 'HOME';
+          renderMain();
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+      });
 
       saveScratchpad();
       renderMain();
