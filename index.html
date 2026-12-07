@@ -38,7 +38,6 @@
       color: #1C1917;
       font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", Inter, system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -53,28 +52,49 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Minimal Header: Brand + 3 Reading Directions + Quiet Utilities -->
+  <!-- Minimal Header: Brand + 3 Reading Directions + Responsive Utilities (Zero Mobile Overflow) -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-line">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6">
-      <div class="h-14 flex items-center justify-between gap-3">
-        <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-left focus:outline-none shrink-0">
-          <span class="w-2 h-5 rounded-full bg-accent-700"></span>
-          <span class="text-sm sm:text-base font-bold tracking-tight text-ink">中風後的生活重建</span>
+    <div class="max-w-4xl mx-auto px-3 sm:px-6">
+      <div class="h-12 md:h-14 flex items-center justify-between gap-2 md:gap-3">
+        <button id="brandHomeBtn" type="button" class="flex items-center gap-2 text-left focus:outline-none min-w-0">
+          <span class="w-2 h-5 rounded-full bg-accent-700 shrink-0"></span>
+          <span class="text-sm sm:text-base font-bold tracking-tight text-ink truncate">中風後的生活重建</span>
         </button>
 
-        <nav aria-label="閱讀方向" id="primaryNav" class="flex items-center gap-1"></nav>
+        <nav aria-label="閱讀方向" id="primaryNav" class="hidden md:flex items-center gap-1 shrink-0"></nav>
 
-        <div class="flex items-center gap-1.5">
+        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
           <button id="searchToggleBtn" type="button" aria-label="展開搜尋" aria-expanded="false"
             class="p-1.5 rounded-lg text-faint hover:text-ink hover:bg-canvas transition-colors">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
           </button>
-          <button id="openBoundaryBtn" type="button" class="px-2 py-1 text-xs text-faint hover:text-ink">使用界線</button>
-          <button id="openScratchpadBtn" type="button" class="px-2 py-1 text-xs text-faint hover:text-ink inline-flex items-center gap-1">
+          <button id="openBoundaryBtn" type="button" class="hidden md:inline-flex px-2 py-1 text-xs text-faint hover:text-ink whitespace-nowrap">使用界線</button>
+          <button id="openScratchpadBtn" type="button" class="hidden md:inline-flex px-2 py-1 text-xs text-faint hover:text-ink items-center gap-1 whitespace-nowrap">
             <span>筆記</span><span id="scratchpadCountBadge" class="text-[10px] opacity-75">0</span>
+          </button>
+          <button id="mobileMenuToggleBtn" type="button" aria-label="展開選單" aria-expanded="false" aria-controls="mobileUtilMenu"
+            class="md:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-line text-xs font-medium text-sub hover:text-ink hover:bg-canvas whitespace-nowrap">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <span>選單</span>
+            <span id="mobileMenuCountBadge" class="hidden px-1.5 rounded-full bg-accent-50 text-accent-800 text-[10px] font-bold">0</span>
           </button>
         </div>
       </div>
+
+      <!-- Mobile Priority Nav Row: 看生活 / 看活動 / 學方法 -->
+      <nav aria-label="手機版閱讀方向" id="mobilePrimaryNav" class="md:hidden grid grid-cols-3 gap-1 py-1.5 border-t border-line/60"></nav>
+
+      <!-- Mobile Collapsible Secondary Menu: 使用界線 / 筆記 / 專業資料與審閱 -->
+      <div id="mobileUtilMenu" class="hidden md:hidden pb-2.5 pt-2 border-t border-line">
+        <div class="grid grid-cols-3 gap-1.5 text-xs">
+          <button id="mobileOpenBoundaryBtn" type="button" class="px-2 py-2 rounded-lg border border-line bg-canvas text-ink font-medium text-center hover:border-accent-700">使用界線</button>
+          <button id="mobileOpenScratchpadBtn" type="button" class="px-2 py-2 rounded-lg border border-line bg-canvas text-ink font-medium text-center hover:border-accent-700 inline-flex items-center justify-center gap-1">
+            <span>筆記</span><span id="mobileScratchpadCountBadge" class="text-[10px] text-accent-800 font-bold">0</span>
+          </button>
+          <button id="mobileOpenResourcesBtn" type="button" class="px-2 py-2 rounded-lg border border-line bg-canvas text-ink font-medium text-center hover:border-accent-700">專業資料</button>
+        </div>
+      </div>
+
       <!-- On-Demand Collapsible Search Bar (Desktop & Mobile) -->
       <div id="collapsibleSearchBar" class="hidden pb-2.5">
         <div class="relative max-w-md ml-auto">
@@ -717,8 +737,10 @@
         expandedTechs: new Set(['learn_skill__2']),
         // 延伸資源
         resTab: 'case', // case, theory, assessment, source, concept
-        // Exploration History Stack (preserves scrollY & open sections on return!)
-        navStack: [],
+        // Synchronized History Timeline (preserves scrollY, open sections, Back & Forward!)
+        historyEntries: [],
+        historyCursor: 0,
+        historyApiSupported: false,
         // Search
         searchQuery: '',
         // Scratchpad
@@ -739,8 +761,16 @@
 
       function saveScratchpad() {
         try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.scratchpad)); } catch (e) {}
+        const cnt = state.scratchpad.activities.length;
         const b = document.getElementById('scratchpadCountBadge');
-        if (b) b.textContent = String(state.scratchpad.activities.length);
+        if (b) b.textContent = String(cnt);
+        const mb = document.getElementById('mobileScratchpadCountBadge');
+        if (mb) mb.textContent = String(cnt);
+        const mmb = document.getElementById('mobileMenuCountBadge');
+        if (mmb) {
+          mmb.textContent = String(cnt);
+          mmb.classList.toggle('hidden', cnt === 0);
+        }
       }
 
       function esc(str) {
@@ -761,7 +791,7 @@
       }
 
       // =========================================================================
-      // 6. NAVIGATION (Only 3 Core Reading Directions!)
+      // 6. NAVIGATION (Only 3 Core Reading Directions + Synced History!)
       // =========================================================================
       const NAV_ITEMS = [
         { id: 'LIFE', label: '看生活' },
@@ -770,16 +800,28 @@
       ];
 
       function renderNav() {
-        document.getElementById('primaryNav').innerHTML = NAV_ITEMS.map(item => {
-          const active = state.activeView === item.id || (item.id === 'ACTIVITY_BROWSE' && state.activeView === 'ACTIVITY');
-          return `<button type="button" data-nav-view="${item.id}"
-            class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors ${active ? 'bg-accent-50 text-accent-800 font-bold' : 'text-sub hover:text-ink hover:bg-canvas'}">
-            ${item.label}
-          </button>`;
-        }).join('');
+        const desktopNav = document.getElementById('primaryNav');
+        if (desktopNav) {
+          desktopNav.innerHTML = NAV_ITEMS.map(item => {
+            const active = state.activeView === item.id || (item.id === 'ACTIVITY_BROWSE' && state.activeView === 'ACTIVITY');
+            return `<button type="button" data-nav-view="${item.id}"
+              class="px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${active ? 'bg-accent-50 text-accent-800 font-bold' : 'text-sub hover:text-ink hover:bg-canvas'}">
+              ${item.label}
+            </button>`;
+          }).join('');
+        }
+        const mobileNav = document.getElementById('mobilePrimaryNav');
+        if (mobileNav) {
+          mobileNav.innerHTML = NAV_ITEMS.map(item => {
+            const active = state.activeView === item.id || (item.id === 'ACTIVITY_BROWSE' && state.activeView === 'ACTIVITY');
+            return `<button type="button" data-nav-view="${item.id}"
+              class="w-full py-1.5 px-2 rounded-lg text-xs font-medium text-center whitespace-nowrap transition-colors ${active ? 'bg-accent-50 text-accent-800 font-bold' : 'text-sub hover:text-ink hover:bg-canvas'}">
+              ${item.label}
+            </button>`;
+          }).join('');
+        }
       }
 
-      
       function getCurrentViewLabel() {
         if (state.activeView === 'ACTIVITY_BROWSE') return '看活動';
         if (state.activeView === 'ACTIVITY') return (NODE_MAP[state.activityId] || {}).title || '活動';
@@ -800,8 +842,8 @@
         return opened;
       }
 
-      function pushNavSnapshot() {
-        state.navStack.push({
+      function captureCurrentSnapshot() {
+        return {
           label: getCurrentViewLabel(),
           activeView: state.activeView,
           activityId: state.activityId,
@@ -813,15 +855,19 @@
           resTab: state.resTab,
           scrollY: window.scrollY || 0,
           openDetails: captureOpenDetails()
-        });
-        if (state.navStack.length > 15) state.navStack.shift();
-        try { window.history.pushState({ otNav: state.navStack.length }, '', window.location.href); } catch (e) {}
+        };
       }
 
-      function popNavSnapshot() {
-        if (!state.navStack.length) return;
-        const snap = state.navStack.pop();
+      function saveLiveCurrentSnapshot() {
+        if (state.historyEntries[state.historyCursor]) {
+          state.historyEntries[state.historyCursor] = captureCurrentSnapshot();
+        }
+      }
+
+      function applySnapshot(snap) {
+        if (!snap) return;
         state.activeView = snap.activeView;
+        state.prevView = snap.activeView;
         state.activityId = snap.activityId;
         state.selectedMethodKey = snap.selectedMethodKey;
         state.expandedTechs = new Set(snap.expandedTechs || []);
@@ -842,18 +888,50 @@
         });
       }
 
+      function navigateTo(mutateFn) {
+        saveLiveCurrentSnapshot();
+        mutateFn();
+        // Truncate any forward branch before pushing the new entry
+        state.historyEntries = state.historyEntries.slice(0, state.historyCursor + 1);
+        state.historyEntries.push(captureCurrentSnapshot());
+        state.historyCursor = state.historyEntries.length - 1;
+        // Keep history bounded without breaking indices
+        if (state.historyApiSupported) {
+          try {
+            window.history.pushState({ otHistoryIdx: state.historyCursor }, '', window.location.href);
+          } catch (e) {
+            state.historyApiSupported = false;
+          }
+        }
+        renderMain();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function goBackInHistory() {
+        if (state.historyCursor <= 0) return;
+        saveLiveCurrentSnapshot();
+        if (state.historyApiSupported && window.history.state && typeof window.history.state.otHistoryIdx === 'number' && window.history.state.otHistoryIdx === state.historyCursor) {
+          window.history.back();
+        } else {
+          state.historyCursor -= 1;
+          applySnapshot(state.historyEntries[state.historyCursor]);
+        }
+      }
+
       function renderReturnBar() {
-        if (!state.navStack.length || state.activeView === 'HOME') return '';
-        const prev = state.navStack[state.navStack.length - 1];
+        if (state.historyCursor <= 0 || state.activeView === 'HOME') return '';
+        const prev = state.historyEntries[state.historyCursor - 1];
+        if (!prev) return '';
+        const trail = state.historyEntries.slice(Math.max(0, state.historyCursor - 3), state.historyCursor);
         return `
           <div class="mb-4 flex items-center justify-between gap-2 text-xs">
             <button type="button" id="returnPrevViewBtn"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-line quiet-hover text-ink font-medium">
-              <span>← 返回「${esc(prev.label)}」</span>
-              <span class="text-faint hidden sm:inline">（保留原閱讀位置）</span>
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-line quiet-hover text-ink font-medium max-w-full">
+              <span class="truncate">← 返回「${esc(prev.label)}」</span>
+              <span class="text-faint hidden sm:inline shrink-0">（保留原閱讀位置）</span>
             </button>
             <div class="text-[11px] text-faint truncate hidden sm:block">
-              ${state.navStack.slice(-3).map(s => esc(s.label)).join(' › ')} › <span class="text-ink">${esc(getCurrentViewLabel())}</span>
+              ${trail.map(s => esc(s.label)).join(' › ')} › <span class="text-ink">${esc(getCurrentViewLabel())}</span>
             </div>
           </div>
         `;
@@ -1253,14 +1331,14 @@
               </div>
             </section>
 
-            <!-- Section Jump Bar (段落定位) -->
-            <div class="flex flex-wrap items-center gap-2 text-xs text-sub px-1">
-              <span class="text-faint">段落定位：</span>
-              <a href="#act-sec-01" class="hover:text-accent-700 underline decoration-line underline-offset-4">01 組成</a>
-              <a href="#act-sec-02" class="hover:text-accent-700 underline decoration-line underline-offset-4">02 觀察</a>
-              <a href="#act-sec-03" class="hover:text-accent-700 underline decoration-line underline-offset-4">03 完成方式</a>
-              <a href="#act-sec-04" class="hover:text-accent-700 underline decoration-line underline-offset-4">04 訓練</a>
-              <a href="#act-sec-05" class="hover:text-accent-700 underline decoration-line underline-offset-4">05 分級</a>
+            <!-- Section Jump Bar (段落定位 — 不觸發 hash/popstate，自動展開並精準捲動) -->
+            <div class="flex flex-wrap items-center gap-1.5 text-xs text-sub px-0.5" role="navigation" aria-label="段落定位">
+              <span class="text-faint mr-0.5">段落定位：</span>
+              <button type="button" data-scroll-sec="act-sec-01" class="px-2.5 py-1 rounded-md bg-white border border-line hover:border-accent-700 hover:text-accent-700 transition-colors">01 活動組成</button>
+              <button type="button" data-scroll-sec="act-sec-02" class="px-2.5 py-1 rounded-md bg-white border border-line hover:border-accent-700 hover:text-accent-700 transition-colors">02 臨床觀察</button>
+              <button type="button" data-scroll-sec="act-sec-03" class="px-2.5 py-1 rounded-md bg-white border border-line hover:border-accent-700 hover:text-accent-700 transition-colors">03 完成方式</button>
+              <button type="button" data-scroll-sec="act-sec-04" class="px-2.5 py-1 rounded-md bg-white border border-line hover:border-accent-700 hover:text-accent-700 transition-colors">04 訓練設計</button>
+              <button type="button" data-scroll-sec="act-sec-05" class="px-2.5 py-1 rounded-md bg-white border border-line hover:border-accent-700 hover:text-accent-700 transition-colors">05 分級與調整</button>
             </div>
 
             <!-- FIVE FIXED ANGLES ON ONE PAGE (Comfortable long-form reading, freely expandable/collapsible) -->
@@ -1714,44 +1792,98 @@
       // =========================================================================
       // 8. EVENTS
       // =========================================================================
+      function closeMobileMenu() {
+        const m = document.getElementById('mobileUtilMenu');
+        const b = document.getElementById('mobileMenuToggleBtn');
+        if (m) m.classList.add('hidden');
+        if (b) b.setAttribute('aria-expanded', 'false');
+      }
+
       document.addEventListener('click', (e) => {
         const btn = e.target.closest('button, a');
         if (!btn) return;
-        if (btn.dataset.navView) { if (state.activeView !== btn.dataset.navView) pushNavSnapshot(); state.activeView = btn.dataset.navView; state.prevView = state.activeView; renderMain(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
-        if (btn.dataset.jumpLife) { pushNavSnapshot(); state.lifeLens = 'LIFE5'; state.lifeExpandedDomain = btn.dataset.jumpLife; state.activeView = 'LIFE'; state.prevView = 'LIFE'; renderMain(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+        if (btn.dataset.scrollSec) {
+          const target = document.getElementById(btn.dataset.scrollSec);
+          if (target) {
+            if (target.tagName === 'DETAILS' && !target.open) {
+              target.open = true;
+            }
+            const header = document.querySelector('header');
+            const headerOffset = header ? Math.ceil(header.getBoundingClientRect().height) + 16 : 88;
+            const top = Math.max(0, Math.round(window.scrollY + target.getBoundingClientRect().top - headerOffset));
+            window.scrollTo({ top, behavior: 'smooth' });
+          }
+          return;
+        }
+        if (btn.dataset.navView) {
+          closeMobileMenu();
+          if (state.activeView !== btn.dataset.navView) {
+            navigateTo(() => { state.activeView = btn.dataset.navView; state.prevView = state.activeView; });
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+          return;
+        }
+        if (btn.dataset.jumpLife) {
+          closeMobileMenu();
+          navigateTo(() => {
+            state.lifeLens = 'LIFE5';
+            state.lifeExpandedDomain = btn.dataset.jumpLife;
+            state.activeView = 'LIFE';
+            state.prevView = 'LIFE';
+          });
+          return;
+        }
         if (btn.dataset.lifeLens) { state.lifeLens = btn.dataset.lifeLens; renderMain(); return; }
         if (btn.dataset.toggleLifeDom) { state.lifeExpandedDomain = state.lifeExpandedDomain === btn.dataset.toggleLifeDom ? null : btn.dataset.toggleLifeDom; renderMain(); return; }
         if (btn.dataset.lifeOtpf) { state.lifeOtpfFilter = btn.dataset.lifeOtpf; renderMain(); return; }
         if (btn.id === 'returnPrevViewBtn') {
-          popNavSnapshot();
+          goBackInHistory();
           return;
         }
         if (btn.dataset.openAct) {
-          if (state.activeView !== 'HOME') pushNavSnapshot();
-          state.activityId = btn.dataset.openAct;
-          state.activityPickerOpen = false;
-          state.activeView = 'ACTIVITY';
-          state.prevView = 'ACTIVITY';
+          closeMobileMenu();
           closeScratchpad();
-          renderMain();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          navigateTo(() => {
+            state.activityId = btn.dataset.openAct;
+            state.activityPickerOpen = false;
+            state.activeView = 'ACTIVITY';
+            state.prevView = 'ACTIVITY';
+          });
           return;
         }
         if (btn.id === 'toggleActPickerBtn') { state.activityPickerOpen = !state.activityPickerOpen; renderMain(); return; }
-        if (btn.dataset.jumpMethod) { if (state.activeView !== 'HOME') pushNavSnapshot(); const [mk, tidx] = btn.dataset.jumpMethod.split('__'); state.selectedMethodKey = mk; state.expandedTechs.add(`${mk}__${tidx || '0'}`); state.activeView = 'METHODS'; state.prevView = 'METHODS'; renderMain(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+        if (btn.dataset.jumpMethod) {
+          const [mk, tidx] = btn.dataset.jumpMethod.split('__');
+          navigateTo(() => {
+            state.selectedMethodKey = mk;
+            state.expandedTechs.add(`${mk}__${tidx || '0'}`);
+            state.activeView = 'METHODS';
+            state.prevView = 'METHODS';
+          });
+          return;
+        }
         if (btn.dataset.selectMethod) { state.selectedMethodKey = btn.dataset.selectMethod; state.expandedTechs.add(`${btn.dataset.selectMethod}__0`); renderMain(); return; }
         if (btn.dataset.toggleTech) { if (state.expandedTechs.has(btn.dataset.toggleTech)) state.expandedTechs.delete(btn.dataset.toggleTech); else state.expandedTechs.add(btn.dataset.toggleTech); renderMain(); return; }
         if (btn.dataset.jumpTech) {
           const [mk] = btn.dataset.jumpTech.split('__');
-          state.selectedMethodKey = mk;
-          if (state.activeView !== 'HOME') pushNavSnapshot(); state.expandedTechs.add(btn.dataset.jumpTech);
-          state.activeView = 'METHODS';
-          state.prevView = 'METHODS';
-          renderMain();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          navigateTo(() => {
+            state.selectedMethodKey = mk;
+            state.expandedTechs.add(btn.dataset.jumpTech);
+            state.activeView = 'METHODS';
+            state.prevView = 'METHODS';
+          });
           return;
         }
-        if (btn.dataset.resJump) { if (state.activeView !== 'RESOURCES') pushNavSnapshot(); state.resTab = btn.dataset.resJump; state.activeView = 'RESOURCES'; state.prevView = 'RESOURCES'; renderMain(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+        if (btn.dataset.resJump) {
+          closeMobileMenu();
+          navigateTo(() => {
+            state.resTab = btn.dataset.resJump;
+            state.activeView = 'RESOURCES';
+            state.prevView = 'RESOURCES';
+          });
+          return;
+        }
         if (btn.id === 'exitSearchBtn') {
           const si = document.getElementById('globalSearchInput');
           if (si) si.value = '';
@@ -1801,14 +1933,46 @@
       }
       if (cb) cb.addEventListener('click', () => { si.value = ''; state.searchQuery = ''; cb.classList.add('hidden'); state.activeView = state.prevView || 'HOME'; renderMain(); });
 
-      document.getElementById('brandHomeBtn').addEventListener('click', () => { state.navStack = []; if (si) si.value = ''; if (cb) cb.classList.add('hidden'); state.searchQuery = ''; state.activeView = 'HOME'; state.prevView = 'HOME'; renderMain(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      document.getElementById('brandHomeBtn').addEventListener('click', () => {
+        closeMobileMenu();
+        if (si) si.value = '';
+        if (cb) cb.classList.add('hidden');
+        state.searchQuery = '';
+        if (state.activeView !== 'HOME') {
+          navigateTo(() => { state.activeView = 'HOME'; state.prevView = 'HOME'; });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
       document.getElementById('openBoundaryBtn').addEventListener('click', openBoundaryModal);
       document.getElementById('footerBoundaryBtn').addEventListener('click', openBoundaryModal);
       document.getElementById('closeBoundaryModalBtn').addEventListener('click', closeBoundaryModal);
       document.getElementById('ackBoundaryBtn').addEventListener('click', closeBoundaryModal);
       document.getElementById('boundaryModal').addEventListener('click', (e) => { if (e.target.id === 'boundaryModal') closeBoundaryModal(); });
-      document.getElementById('footerResourcesBtn').addEventListener('click', () => { state.resTab = 'source'; state.activeView = 'RESOURCES'; state.prevView = 'RESOURCES'; renderMain(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
-      document.getElementById('footerVersionBtn').addEventListener('click', () => { state.resTab = 'version'; state.activeView = 'RESOURCES'; state.prevView = 'RESOURCES'; renderMain(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      document.getElementById('footerResourcesBtn').addEventListener('click', () => {
+        navigateTo(() => { state.resTab = 'source'; state.activeView = 'RESOURCES'; state.prevView = 'RESOURCES'; });
+      });
+      document.getElementById('footerVersionBtn').addEventListener('click', () => {
+        navigateTo(() => { state.resTab = 'version'; state.activeView = 'RESOURCES'; state.prevView = 'RESOURCES'; });
+      });
+
+      const mobileMenuBtn = document.getElementById('mobileMenuToggleBtn');
+      const mobileMenuEl = document.getElementById('mobileUtilMenu');
+      if (mobileMenuBtn && mobileMenuEl) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenuEl.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+      }
+      const mBoundBtn = document.getElementById('mobileOpenBoundaryBtn');
+      if (mBoundBtn) mBoundBtn.addEventListener('click', () => { closeMobileMenu(); openBoundaryModal(); });
+      const mScratchBtn = document.getElementById('mobileOpenScratchpadBtn');
+      if (mScratchBtn) mScratchBtn.addEventListener('click', () => { closeMobileMenu(); openScratchpad(); });
+      const mResBtn = document.getElementById('mobileOpenResourcesBtn');
+      if (mResBtn) mResBtn.addEventListener('click', () => {
+        closeMobileMenu();
+        navigateTo(() => { state.resTab = 'source'; state.activeView = 'RESOURCES'; state.prevView = 'RESOURCES'; });
+      });
 
       document.getElementById('openScratchpadBtn').addEventListener('click', openScratchpad);
       document.getElementById('closeScratchpadBtn').addEventListener('click', closeScratchpad);
@@ -1857,19 +2021,26 @@
         });
       }
 
-      // Browser Back/Forward support synchronized with navStack
-      window.addEventListener('popstate', () => {
-        if (state.navStack.length) {
-          popNavSnapshot();
-        } else if (state.activeView !== 'HOME') {
-          state.activeView = 'HOME';
-          renderMain();
-          window.scrollTo({ top: 0, behavior: 'auto' });
-        }
+      // Browser Back/Forward support strictly synchronized with historyEntries (never triggered by hash jumps)
+      window.addEventListener('popstate', (e) => {
+        if (!e.state || typeof e.state.otHistoryIdx !== 'number') return;
+        const targetIdx = e.state.otHistoryIdx;
+        if (targetIdx < 0 || targetIdx >= state.historyEntries.length) return;
+        saveLiveCurrentSnapshot();
+        state.historyCursor = targetIdx;
+        applySnapshot(state.historyEntries[state.historyCursor]);
       });
 
       saveScratchpad();
       renderMain();
+      state.historyEntries = [captureCurrentSnapshot()];
+      state.historyCursor = 0;
+      try {
+        window.history.replaceState({ otHistoryIdx: 0 }, '', window.location.href);
+        state.historyApiSupported = true;
+      } catch (e) {
+        state.historyApiSupported = false;
+      }
     })();
   </script>
 </body>
