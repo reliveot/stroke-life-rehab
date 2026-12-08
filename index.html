@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>中風後的生活重建｜職能治療臨床思考地圖</title>
+  <title>中風後生活重建知識庫｜吱吱復健</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     tailwind.config = {
@@ -48,113 +48,164 @@
     .chev { transition: transform 0.16s ease; }
     .drawer-backdrop { transition: opacity 0.2s ease; }
     .drawer-panel { transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    :root {
+      --bg-page: #FAF8F4;
+      --bg-surface: #FFFFFF;
+      --bg-soft: #F3EFE7;
+      --bg-tint: #F7F5F0;
+      --ink-main: #1F2825;
+      --ink-sub: #4E5B56;
+      --ink-muted: #74817C;
+      --line: #E4DDD0;
+      --line-strong: #CEC5B4;
+      --accent: #2B5D5A;
+      --accent-hover: #204744;
+      --accent-soft: #ECF4F3;
+      --accent-line: #B8D2CF;
+      --warm: #A85B32;
+      --warm-soft: #FAF1EC;
+      --warm-line: #E6C7B5;
+    }
+    body { background-color: var(--bg-page) !important; color: var(--ink-main) !important; }
+    .top-nav-desktop { display: flex; align-items: center; gap: 4px; }
+    .mobile-menu-toggle { display: none; }
+    .mobile-nav-drawer { display: none; border-top: 1px solid var(--line); background: var(--bg-surface); padding: 10px 16px 14px; }
+    .mobile-nav-drawer.open { display: block; }
+    @media (max-width: 960px) {
+      .top-nav-desktop { display: none; }
+      .mobile-menu-toggle { display: inline-flex; align-items: center; }
+    }
+    .top-nav-btn {
+      font-size: 14px; font-weight: 500; padding: 6px 13px; border-radius: 999px;
+      color: var(--ink-sub); background: transparent; border: 1px solid transparent;
+      white-space: nowrap; transition: all .15s ease;
+    }
+    .top-nav-btn:hover { background: var(--bg-soft); color: var(--ink-main); }
+    .top-nav-btn.active { background: var(--accent); color: #fff; font-weight: 600; }
+    .notes-trigger {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--bg-surface); border: 1px solid var(--line-strong);
+      border-radius: 999px; padding: 6px 13px;
+      font-size: 13px; font-weight: 600; color: var(--ink-main);
+      cursor: pointer; transition: all .15s ease; white-space: nowrap;
+    }
+    .notes-trigger:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .notes-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700;
+    }
+    .notes-trigger.has-items .notes-badge { background: var(--accent); color: #fff; }
+    .map-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 820px) { .map-grid { grid-template-columns: 1fr; } }
+    .map-card {
+      background: var(--bg-surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: border-color .15s ease;
+    }
+    .map-card:hover { border-color: var(--accent); }
+    .map-step-badge {
+      display: inline-flex; align-items: center; font-size: 12px; font-weight: 700;
+      padding: 3px 10px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-line);
+    }
+    .map-step-badge.warm { background: var(--warm-soft); color: var(--warm); border-color: var(--warm-line); }
+    /* Standardized quiet 2-tier Footer */
+    .u-footer { background: var(--bg-soft); border-top: 1px solid var(--line); padding: 36px 20px 32px; margin-top: 48px; }
+    .u-footer-shell { max-width: 1120px; margin: 0 auto; }
+    .u-footer-brand { font-size: 15.5px; font-weight: 800; color: var(--ink-main); }
+    .u-footer-tagline { margin: 4px 0 0; font-size: 13.5px; color: var(--ink-sub); line-height: 1.6; }
+    .u-footer-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+    .u-footer-card {
+      background: rgba(255,255,255,0.58); border: 1px solid var(--line);
+      border-radius: 10px; padding: 15px 16px;
+    }
+    .u-footer-card h4 { margin: 0 0 10px; font-size: 12.5px; font-weight: 700; color: var(--ink-muted); }
+    .u-footer-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+    .u-footer-links a {
+      display: block; padding: 4px 6px; margin: 0 -6px; border-radius: 6px;
+      font-size: 13.5px; color: var(--ink-main); text-decoration: none;
+      transition: background .15s ease, color .15s ease;
+    }
+    .u-footer-links a:hover { background: var(--accent-soft); color: var(--accent); }
+    .u-footer-bottom {
+      margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px 20px;
+    }
+    .u-footer-disclaimer { margin: 0; font-size: 12px; line-height: 1.65; color: var(--ink-muted); max-width: 780px; }
+    @media (max-width: 820px) { .u-footer-cards { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- Minimal Header: Brand + 3 Reading Directions + Responsive Utilities (Zero Mobile Overflow) -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-line">
-    <div class="max-w-4xl mx-auto px-3 sm:px-6">
-      <div class="h-12 md:h-14 flex items-center justify-between gap-2 md:gap-3">
-        <button id="brandHomeBtn" type="button" class="flex items-center gap-2 text-left focus:outline-none min-w-0">
-          <span class="w-2 h-5 rounded-full bg-accent-700 shrink-0"></span>
-          <span class="text-sm sm:text-base font-bold tracking-tight text-ink truncate">中風後的生活重建</span>
+  <header class="sticky top-0 z-30 border-b" style="background:rgba(250,248,244,0.95);backdrop-filter:blur(10px);border-color:var(--line);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+      <button id="brandHomeBtn" type="button" class="text-left shrink-0 focus:outline-none">
+        <span class="block text-sm sm:text-base font-bold" style="color:var(--ink-main);">中風後生活重建知識庫</span>
+        <span class="hidden sm:block text-[11.5px]" style="color:var(--ink-muted);">從身體受限到重拾日常獨立與生活參與</span>
+      </button>
+
+      <nav aria-label="主要導覽" id="primaryNav" class="top-nav-desktop"></nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="openScratchpadBtn" type="button" class="notes-trigger">
+          <span>重點複習</span>
+          <span id="scratchpadCountBadge" class="notes-badge">0</span>
         </button>
-
-        <nav aria-label="閱讀方向" id="primaryNav" class="hidden md:flex items-center gap-1 shrink-0"></nav>
-
-        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-          <button id="searchToggleBtn" type="button" aria-label="展開搜尋" aria-expanded="false"
-            class="p-1.5 rounded-lg text-faint hover:text-ink hover:bg-canvas transition-colors">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-          </button>
-          <button id="openBoundaryBtn" type="button" class="hidden md:inline-flex px-2 py-1 text-xs text-faint hover:text-ink whitespace-nowrap">使用界線</button>
-          <button id="openScratchpadBtn" type="button" class="hidden md:inline-flex px-2 py-1 text-xs text-faint hover:text-ink items-center gap-1 whitespace-nowrap">
-            <span>筆記</span><span id="scratchpadCountBadge" class="text-[10px] opacity-75">0</span>
-          </button>
-          <button id="mobileMenuToggleBtn" type="button" aria-label="展開選單" aria-expanded="false" aria-controls="mobileUtilMenu"
-            class="md:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-line text-xs font-medium text-sub hover:text-ink hover:bg-canvas whitespace-nowrap">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-            <span>選單</span>
-            <span id="mobileMenuCountBadge" class="hidden px-1.5 rounded-full bg-accent-50 text-accent-800 text-[10px] font-bold">0</span>
-          </button>
-        </div>
+        <button id="mobileMenuToggleBtn" type="button" aria-label="展開選單" aria-expanded="false" class="mobile-menu-toggle text-xs font-semibold px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-800">選單 ☰</button>
       </div>
+    </div>
 
-      <!-- Mobile Priority Nav Row: 看生活 / 看活動 / 學方法 -->
-      <nav aria-label="手機版閱讀方向" id="mobilePrimaryNav" class="md:hidden grid grid-cols-3 gap-1 py-1.5 border-t border-line/60"></nav>
-
-      <!-- Mobile Collapsible Secondary Menu: 使用界線 / 筆記 / 專業資料與審閱 -->
-      <div id="mobileUtilMenu" class="hidden md:hidden pb-2.5 pt-2 border-t border-line">
-        <div class="grid grid-cols-3 gap-1.5 text-xs">
-          <button id="mobileOpenBoundaryBtn" type="button" class="px-2 py-2 rounded-lg border border-line bg-canvas text-ink font-medium text-center hover:border-accent-700">使用界線</button>
-          <button id="mobileOpenScratchpadBtn" type="button" class="px-2 py-2 rounded-lg border border-line bg-canvas text-ink font-medium text-center hover:border-accent-700 inline-flex items-center justify-center gap-1">
-            <span>筆記</span><span id="mobileScratchpadCountBadge" class="text-[10px] text-accent-800 font-bold">0</span>
-          </button>
-          <button id="mobileOpenResourcesBtn" type="button" class="px-2 py-2 rounded-lg border border-line bg-canvas text-ink font-medium text-center hover:border-accent-700">專業資料</button>
-        </div>
-      </div>
-
-      <!-- On-Demand Collapsible Search Bar (Desktop & Mobile) -->
-      <div id="collapsibleSearchBar" class="hidden pb-2.5">
-        <div class="relative max-w-md ml-auto">
-          <svg class="w-3.5 h-3.5 text-faint absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-          <input id="globalSearchInput" type="search" autocomplete="off" placeholder="搜尋活動、困難或介入方法..."
-            class="w-full pl-8 pr-7 py-1.5 text-sm bg-canvas border border-line rounded-lg focus:outline-none focus:border-accent-700" />
-          <button id="clearSearchBtn" type="button" aria-label="清除" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-faint hover:text-ink px-1">×</button>
-        </div>
-      </div>
+    <div id="mobileNavDrawer" class="mobile-nav-drawer">
+      <div id="mobilePrimaryNav" class="flex flex-wrap gap-2"></div>
     </div>
   </header>
 
   <!-- Main Workspace -->
-  <main id="mainContent" class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8"></main>
+  <main id="mainContent" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7"></main>
 
   <!-- Official V1.0 Footer + Single Quiet Brand Resource Area -->
-  <footer class="border-t border-line bg-white mt-16">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-8 text-xs text-sub">
-      <!-- Professional Notice -->
-      <div class="space-y-2.5">
-        <div class="flex flex-wrap items-baseline justify-between gap-2">
-          <div class="font-bold text-ink text-sm">中風後的生活重建｜職能治療臨床思考地圖</div>
-          <div class="text-faint">V1.0・2026 年 12 月</div>
+  <footer class="u-footer" aria-label="吱吱復健延伸資源與網站說明">
+    <div class="u-footer-shell">
+      <div>
+        <div class="u-footer-brand">吱吱復健｜楊昀霖 職能治療師</div>
+        <p class="u-footer-tagline">專注於中風與成人神經復健，整理臨床觀察與能帶進生活的復健做法。</p>
+      </div>
+
+      <div class="u-footer-cards">
+        <div class="u-footer-card">
+          <h4>實用懶人包與課程</h4>
+          <ul class="u-footer-links">
+            <li><a href="https://reliveot.github.io/stroke-rehab-guide/" target="_blank" rel="noopener noreferrer">中風復健攻略（懶人包） ↗</a></li>
+            <li><a href="https://reliveot.github.io/parkinsons-rehab-guide/" target="_blank" rel="noopener noreferrer">帕金森氏症生活復健指南 ↗</a></li>
+            <li><a href="https://reliveot.github.io/stroke-hand-course/" target="_blank" rel="noopener noreferrer">手功能五階段線上課程 ↗</a></li>
+            <li><a href="https://reurl.cc/a5vNvY" target="_blank" rel="noopener noreferrer">出版書籍《中風復健這樣做》 ↗</a></li>
+          </ul>
         </div>
-        <p class="text-faint leading-relaxed">本工具提供成人中風職能治療的臨床知識整理、專業學習及介入構想；屬公開初版（尚未完成逐條同儕實證審查），相關方法仍須依個別評估與實際情境調整，非正式量表、診斷工具或個別處方。</p>
-        <div class="flex flex-wrap items-center gap-4 pt-1 text-sub">
-          <button id="footerResourcesBtn" type="button" class="hover:text-accent-700 underline decoration-line underline-offset-4">專業資料與審閱</button>
-          <button id="footerBoundaryBtn" type="button" class="hover:text-accent-700 underline decoration-line underline-offset-4">使用界線</button>
-          <button id="footerVersionBtn" type="button" class="hover:text-accent-700 underline decoration-line underline-offset-4">版本與審閱資訊</button>
+        <div class="u-footer-card">
+          <h4>3D 列印手部練習工具</h4>
+          <ul class="u-footer-links">
+            <li><a href="https://shopee.tw/peter72401" target="_blank" rel="noopener noreferrer">練習工具與蝦皮賣場 ↗</a></li>
+            <li><a href="https://www.youtube.com/playlist?list=PLYhYZRJq80tqVBohsxQh9XkC1cUZw-QXT" target="_blank" rel="noopener noreferrer">免費操作示範影片清單 ↗</a></li>
+          </ul>
+        </div>
+        <div class="u-footer-card">
+          <h4>聯絡與交流社群</h4>
+          <ul class="u-footer-links">
+            <li><a href="https://lin.ee/4HnOdD4" target="_blank" rel="noopener noreferrer">LINE 聯絡我（一對一諮詢／北部到府復能） ↗</a></li>
+            <li><a href="https://reliveot.github.io/card/" target="_blank" rel="noopener noreferrer">完整電子名片與所有社群 ↗</a></li>
+            <li><a href="https://relive.tw/" target="_blank" rel="noopener noreferrer">吱吱復健部落格 ↗</a></li>
+          </ul>
         </div>
       </div>
 
-      <!-- Sole Brand Extended Resources Area (Unified 4-Site Spec, Footer-Only) -->
-      <div class="pt-6 border-t border-line space-y-4">
-        <div class="text-xs font-bold text-sub">吱吱復健｜楊昀霖 職能治療師</div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs">
-          <div class="space-y-2">
-            <div class="font-semibold text-ink">實用懶人包與課程</div>
-            <ul class="space-y-1.5 text-sub">
-              <li><a href="https://reliveot.github.io/stroke-rehab-guide/" target="_blank" rel="noopener noreferrer" class="underline decoration-line underline-offset-4 hover:decoration-accent-700 hover:text-accent-700 transition-colors">中風復健攻略（懶人包） ↗</a></li>
-              <li><a href="https://reliveot.github.io/parkinsons-rehab-guide/" target="_blank" rel="noopener noreferrer" class="underline decoration-line underline-offset-4 hover:decoration-accent-700 hover:text-accent-700 transition-colors">帕金森氏症生活復健指南 ↗</a></li>
-              <li><a href="https://reliveot.github.io/stroke-hand-course/" target="_blank" rel="noopener noreferrer" class="underline decoration-line underline-offset-4 hover:decoration-accent-700 hover:text-accent-700 transition-colors">手功能五階段線上課程 ↗</a></li>
-              <li><a href="https://reurl.cc/a5vNvY" target="_blank" rel="noopener noreferrer" class="underline decoration-line underline-offset-4 hover:decoration-accent-700 hover:text-accent-700 transition-colors">出版書籍《中風復健這樣做》 ↗</a></li>
-            </ul>
-          </div>
-          <div class="space-y-2">
-            <div class="font-semibold text-ink">3D 列印手部練習工具</div>
-            <ul class="space-y-1.5 text-sub">
-              <li><a href="https://shopee.tw/peter72401" target="_blank" rel="noopener noreferrer" class="underline decoration-line underline-offset-4 hover:decoration-accent-700 hover:text-accent-700 transition-colors">練習工具與蝦皮賣場 ↗</a></li>
-              <li><a href="https://www.youtube.com/playlist?list=PLYhYZRJq80tqVBohsxQh9XkC1cUZw-QXT" target="_blank" rel="noopener noreferrer" class="underline decoration-line underline-offset-4 hover:decoration-accent-700 hover:text-accent-700 transition-colors">免費操作示範影片清單 ↗</a></li>
-            </ul>
-          </div>
-          <div class="space-y-2">
-            <div class="font-semibold text-ink">聯絡與交流社群</div>
-            <ul class="space-y-1.5 text-sub">
-              <li><a href="https://lin.ee/4HnOdD4" target="_blank" rel="noopener noreferrer" class="underline decoration-line underline-offset-4 hover:decoration-accent-700 hover:text-accent-700 transition-colors">LINE 聯絡我（一對一諮詢／北部到府復能） ↗</a></li>
-              <li><a href="https://reliveot.github.io/card/" target="_blank" rel="noopener noreferrer" class="underline decoration-line underline-offset-4 hover:decoration-accent-700 hover:text-accent-700 transition-colors">完整電子名片與所有社群 ↗</a></li>
-              <li><a href="https://relive.tw/" target="_blank" rel="noopener noreferrer" class="underline decoration-line underline-offset-4 hover:decoration-accent-700 hover:text-accent-700 transition-colors">吱吱復健部落格 ↗</a></li>
-            </ul>
-          </div>
+      <div class="u-footer-bottom">
+        <p class="u-footer-disclaimer">本網站內容為臨床觀察與生活重建整理，供參考與討論使用，不取代個別醫療診斷、用藥調整或安全評估；站內延伸之書籍、課程與練習工具屬衛教與實務資源，學術引文請參閱站內「專業資料與文獻」。</p>
+        <div class="flex flex-wrap gap-3 text-xs">
+          <button id="openBoundaryBtn" type="button" class="text-stone-500 hover:text-[#2B5D5A] underline">使用界線</button>
+          <button id="footerVersionBtn" type="button" class="text-stone-500 hover:text-[#2B5D5A] underline">版本與審閱說明</button>
         </div>
       </div>
     </div>
@@ -764,9 +815,9 @@
         const cnt = state.scratchpad.activities.length;
         const b = document.getElementById('scratchpadCountBadge');
         if (b) b.textContent = String(cnt);
-        const mb = document.getElementById('mobileScratchpadCountBadge');
+        const mb = null;
         if (mb) mb.textContent = String(cnt);
-        const mmb = document.getElementById('mobileMenuCountBadge');
+        const mmb = null;
         if (mmb) {
           mmb.textContent = String(cnt);
           mmb.classList.toggle('hidden', cnt === 0);
@@ -794,42 +845,37 @@
       // 6. NAVIGATION (Only 3 Core Reading Directions + Synced History!)
       // =========================================================================
       const NAV_ITEMS = [
-        { id: 'LIFE', label: '看生活' },
-        { id: 'ACTIVITY_BROWSE', label: '看活動' },
-        { id: 'METHODS', label: '學方法' }
+        { id: 'HOME', label: '首頁' },
+        { id: 'LIFE', label: '① 找盲區' },
+        { id: 'ACTIVITY_BROWSE', label: '② 選活動' },
+        { id: 'METHODS', label: '③ 找做法' },
+        { id: 'RESOURCES', label: '④ 查依據' }
       ];
 
       function renderNav() {
+        const isItemActive = (id) => state.activeView === id || (id === 'ACTIVITY_BROWSE' && state.activeView === 'ACTIVITY');
         const desktopNav = document.getElementById('primaryNav');
         if (desktopNav) {
-          desktopNav.innerHTML = NAV_ITEMS.map(item => {
-            const active = state.activeView === item.id || (item.id === 'ACTIVITY_BROWSE' && state.activeView === 'ACTIVITY');
-            return `<button type="button" data-nav-view="${item.id}"
-              class="px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${active ? 'bg-accent-50 text-accent-800 font-bold' : 'text-sub hover:text-ink hover:bg-canvas'}">
-              ${item.label}
-            </button>`;
-          }).join('');
+          desktopNav.innerHTML = NAV_ITEMS.map(item => `
+            <button type="button" data-nav-view="${item.id}" class="top-nav-btn ${isItemActive(item.id) ? 'active' : ''}">${item.label}</button>
+          `).join('');
         }
         const mobileNav = document.getElementById('mobilePrimaryNav');
         if (mobileNav) {
-          mobileNav.innerHTML = NAV_ITEMS.map(item => {
-            const active = state.activeView === item.id || (item.id === 'ACTIVITY_BROWSE' && state.activeView === 'ACTIVITY');
-            return `<button type="button" data-nav-view="${item.id}"
-              class="w-full py-1.5 px-2 rounded-lg text-xs font-medium text-center whitespace-nowrap transition-colors ${active ? 'bg-accent-50 text-accent-800 font-bold' : 'text-sub hover:text-ink hover:bg-canvas'}">
-              ${item.label}
-            </button>`;
-          }).join('');
+          mobileNav.innerHTML = NAV_ITEMS.map(item => `
+            <button type="button" data-nav-view="${item.id}" class="top-nav-btn text-xs ${isItemActive(item.id) ? 'active' : ''}">${item.label}</button>
+          `).join('');
         }
       }
 
       function getCurrentViewLabel() {
-        if (state.activeView === 'ACTIVITY_BROWSE') return '看活動';
+        if (state.activeView === 'ACTIVITY_BROWSE') return '② 選活動';
         if (state.activeView === 'ACTIVITY') return (NODE_MAP[state.activityId] || {}).title || '活動';
         if (state.activeView === 'METHODS') {
           const m = METHOD_TOOLBOX.find(x => x.key === state.selectedMethodKey);
           return m ? `學方法・${m.title}` : '學方法';
         }
-        if (state.activeView === 'LIFE') return '看生活';
+        if (state.activeView === 'LIFE') return '① 找盲區';
         if (state.activeView === 'RESOURCES') return '專業資料與審閱';
         return '首頁';
       }
@@ -956,294 +1002,269 @@
       // --- HOME: Three Clear Reading Purposes (看生活 / 看活動 / 學方法) ---
       function renderHome() {
         return `
-          <div class="space-y-9">
-            <section class="space-y-2">
-              <div class="text-xs font-medium text-accent-700">職能治療臨床思考地圖</div>
-              <h1 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">中風後的生活重建</h1>
-              <p class="text-sm sm:text-[15px] text-sub">拓展生活目標、深化活動分析、增加介入的可能性。三個方向彼此相通，可從任一處開始閱讀，無須依固定順序。</p>
+          <div class="space-y-6">
+            <section class="bg-white border rounded-2xl p-6 sm:p-8" style="border-color:var(--line);">
+              <div class="max-w-3xl">
+                <span class="inline-block text-xs font-bold px-3 py-1 rounded-full mb-3" style="background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);">為什麼不能等到身體完全恢復才開始過生活？</span>
+                <h1 class="text-xl sm:text-2xl font-bold tracking-tight leading-snug" style="color:var(--ink-main);">只盯著「把身體練好」，往往會錯過讓生活現在就能變獨立的七種做法</h1>
+                <p class="text-sm sm:text-[15px] mt-3 leading-relaxed" style="color:var(--ink-sub);">
+                  中風後若一定要等手腳恢復如初才敢刷牙、備餐、洗澡或出門，長期依賴他人不只會讓生活品質下降，更會讓自信與功能一起流失。除了訓練身體能力，透過改變做法、善用工具、改造環境與調整協助方式，現在就能一步步拿回生活主導權。
+                </p>
+              </div>
             </section>
 
-            <!-- 3 Reading Directions -->
-            <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <!-- 1. 看生活 -->
-              <div class="bg-card rounded-2xl border border-line p-5 flex flex-col justify-between gap-5">
-                <div class="space-y-3">
-                  <div class="text-xs font-bold text-accent-700">看生活</div>
-                  <h2 class="text-base font-bold text-ink leading-snug">這位患者還有哪些生活可以開發？</h2>
-                  <p class="text-sm text-sub leading-relaxed">適合初次評估、重設目標或長期復健遇瓶頸時閱讀。</p>
-                  <div class="flex flex-wrap gap-1.5 pt-1">
-                    ${[
-                      { id: 'A01', label: '自主參與' },
-                      { id: 'A02', label: '基本自理' },
-                      { id: 'A03', label: '生活事務' },
-                      { id: 'A04', label: '家庭與社區' },
-                      { id: 'A05', label: '角色與發展' }
-                    ].map(x => `<button type="button" data-jump-life="${x.id}" class="px-2.5 py-1 rounded-md bg-canvas border border-line quiet-hover text-xs text-ink">${x.label}</button>`).join('')}
+            <div>
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3.5 px-1">
+                <h2 class="text-base sm:text-lg font-bold" style="color:var(--ink-main);">生活重建全景地圖（照 ① → ④ 順著看，或直接跳到目前卡住的那一步）</h2>
+                <span class="text-xs" style="color:var(--ink-muted);">收錄 OTPF-4 全生活版圖・55 項日常活動・8 大介入軸線・居家改造規格・13 理論與真實案例</span>
+              </div>
+
+              <div class="map-grid">
+                <!-- Step 1 -->
+                <div class="map-card" style="border-top:4px solid var(--accent);">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                      <span class="map-step-badge">步驟 ①｜找盲區與參與程度</span>
+                      <span class="text-xs" style="color:var(--ink-muted);">沒在做 ≠ 能力不足</span>
+                    </div>
+                    <h3 class="text-lg font-bold" style="color:var(--ink-main);">打破限制：即使能力有限，也能參與不同程度</h3>
+                    <p class="text-xs sm:text-sm mt-1.5 leading-relaxed" style="color:var(--ink-sub);">先檢核 7 種常見「生活參與落差」，並看同一個活動如何從「表達選擇、監督參與、做其中一步」開始，不必等到身體完全恢復。</p>
+                    <div class="mt-3 flex flex-wrap gap-1.5 text-xs" style="color:var(--ink-sub);">
+                      <span class="px-2 py-0.5 rounded bg-[#F3EFE7] border border-[#E4DDD0]">可開發的不同參與程度</span>
+                      <span class="px-2 py-0.5 rounded bg-[#F3EFE7] border border-[#E4DDD0]">7 種生活參與落差</span>
+                      <span class="px-2 py-0.5 rounded bg-[#F3EFE7] border border-[#E4DDD0]">4 個開發檢核提問</span>
+                    </div>
+                  </div>
+                  <div class="mt-5 pt-3.5 border-t border-slate-100">
+                    <button type="button" data-nav-view="LIFE" class="w-full py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-white transition" style="background:var(--accent);">先找生活參與盲區 →</button>
                   </div>
                 </div>
-                <button type="button" data-nav-view="LIFE" class="text-left text-xs font-semibold text-accent-700 hover:underline pt-3 border-t border-line">看生活範圍 →</button>
-              </div>
 
-              <!-- 2. 看活動 -->
-              <div class="bg-card rounded-2xl border border-line p-5 flex flex-col justify-between gap-5">
-                <div class="space-y-3">
-                  <div class="text-xs font-bold text-accent-700">看活動</div>
-                  <h2 class="text-base font-bold text-ink leading-snug">這件事情還可以怎麼做、怎麼練？</h2>
-                  <p class="text-sm text-sub leading-relaxed">適合遇到特定自理、家務或生活活動困難時閱讀。</p>
-                  <div class="flex flex-wrap gap-1.5 pt-1">
-                    ${[
-                      { id: 'L08', label: '刷牙' },
-                      { id: 'L13', label: '洗澡' },
-                      { id: 'L11', label: '穿褲子' },
-                      { id: 'L14', label: '如廁' },
-                      { id: 'L20', label: '備餐' },
-                      { id: 'L36', label: '購物' },
-                      { id: 'L47', label: '工作' }
-                    ].map(x => `<button type="button" data-open-act="${x.id}" class="px-2.5 py-1 rounded-md bg-canvas border border-line quiet-hover text-xs text-ink">${x.label}</button>`).join('')}
+                <!-- Step 2 -->
+                <div class="map-card" style="border-top:4px solid var(--warm);">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                      <span class="map-step-badge warm">步驟 ②｜選 55 項活動拆解</span>
+                      <span class="text-xs" style="color:var(--ink-muted);">這件事卡在哪一步？</span>
+                    </div>
+                    <h3 class="text-lg font-bold" style="color:var(--ink-main);">55 項日常自理、家務與社區活動</h3>
+                    <p class="text-xs sm:text-sm mt-1.5 leading-relaxed" style="color:var(--ink-sub);">支援「五大生活範圍」與「OTPF-4 九大領域」即時切換，從自理、家務、社區到親密生活與返工，點進活動直接看困難拆解與替代做法。</p>
+                    <div class="mt-3 flex flex-wrap gap-1.5">
+                      <button type="button" data-open-act="L19" class="text-xs bg-[#FAF1EC] border border-[#E6C7B5] text-[#8E4A25] font-medium px-2.5 py-1 rounded-lg hover:bg-[#F5E4DA]">準備冷食早餐</button>
+                      <button type="button" data-open-act="L13" class="text-xs bg-white border border-slate-200 text-slate-700 px-2.5 py-1 rounded-lg hover:border-[#2B5D5A]">洗澡</button>
+                      <button type="button" data-open-act="L10" class="text-xs bg-white border border-slate-200 text-slate-700 px-2.5 py-1 rounded-lg hover:border-[#2B5D5A]">上衣穿脫</button>
+                      <button type="button" data-open-act="L41" class="text-xs bg-white border border-slate-200 text-slate-700 px-2.5 py-1 rounded-lg hover:border-[#2B5D5A]">親密與伴侶</button>
+                      <button type="button" data-open-act="L47" class="text-xs bg-white border border-slate-200 text-slate-700 px-2.5 py-1 rounded-lg hover:border-[#2B5D5A]">返回原工作</button>
+                    </div>
+                  </div>
+                  <div class="mt-5 pt-3.5 border-t border-slate-100">
+                    <button type="button" data-nav-view="ACTIVITY_BROWSE" class="w-full py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-white transition" style="background:var(--warm);">瀏覽全部 55 項生活活動 →</button>
                   </div>
                 </div>
-                <button type="button" data-nav-view="ACTIVITY_BROWSE" class="text-left text-xs font-semibold text-accent-700 hover:underline pt-3 border-t border-line">瀏覽全部活動 →</button>
-              </div>
 
-              <!-- 3. 學方法 -->
-              <div class="bg-card rounded-2xl border border-line p-5 flex flex-col justify-between gap-5">
-                <div class="space-y-3">
-                  <div class="text-xs font-bold text-accent-700">學方法</div>
-                  <h2 class="text-base font-bold text-ink leading-snug">我的臨床介入還有哪些可能性？</h2>
-                  <p class="text-sm text-sub leading-relaxed">適合備課、專業進修或檢視自己常用介入方式時閱讀。</p>
-                  <div class="flex flex-wrap gap-1.5 pt-1">
-                    ${[
-                      { key: 'change_activity', label: '活動分級' },
-                      { key: 'learn_skill', label: '任務學習' },
-                      { key: 'change_way', label: '代償策略' },
-                      { key: 'change_tool', label: '輔具設計' },
-                      { key: 'change_env', label: '環境適配' },
-                      { key: 'change_support', label: '協助技巧' }
-                    ].map(x => `<button type="button" data-jump-method="${x.key}" class="px-2.5 py-1 rounded-md bg-canvas border border-line quiet-hover text-xs text-ink">${x.label}</button>`).join('')}
+                <!-- Step 3 -->
+                <div class="map-card" style="border-top:4px solid var(--accent);">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                      <span class="map-step-badge">步驟 ③｜用 8 大介入軸線找做法</span>
+                      <span class="text-xs" style="color:var(--ink-muted);">除了練身體，還有哪 7 條路？</span>
+                    </div>
+                    <h3 class="text-lg font-bold" style="color:var(--ink-main);">8 大介入工具箱與居家改造規格</h3>
+                    <p class="text-xs sm:text-sm mt-1.5 leading-relaxed" style="color:var(--ink-sub);">依序掃過「恢復能力、學習技巧、改變做法、改變活動、改變工具、改變環境、改變協助、改變參與方式」，附浴室扶手、轉位高度與廚房坐姿實測規格。</p>
+                    <div class="mt-3 flex flex-wrap gap-1.5 text-xs" style="color:var(--ink-sub);">
+                      <span class="px-2 py-0.5 rounded bg-[#F3EFE7] border border-[#E4DDD0]">8 大介入軸線</span>
+                      <span class="px-2 py-0.5 rounded bg-[#F3EFE7] border border-[#E4DDD0]">居家環境改造規格</span>
+                      <span class="px-2 py-0.5 rounded bg-[#F3EFE7] border border-[#E4DDD0]">高遺漏場景實操</span>
+                    </div>
+                  </div>
+                  <div class="mt-5 pt-3.5 border-t border-slate-100">
+                    <button type="button" data-nav-view="METHODS" class="w-full py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-white transition" style="background:var(--accent);">進入 8 大介入方法與實操規格 →</button>
                   </div>
                 </div>
-                <button type="button" data-nav-view="METHODS" class="text-left text-xs font-semibold text-accent-700 hover:underline pt-3 border-t border-line">學介入方法 →</button>
-              </div>
-            </section>
 
-            <!-- Quiet Guiding Questions -->
-            <section class="bg-card rounded-xl border border-line px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-sub">
-              <span class="font-medium text-ink">三個核心提問</span>
-              <span>我還忽略了什麼？　·　我還可以做什麼？　·　我還有哪些方法沒有嘗試？</span>
-            </section>
-
-            <!-- Quiet Supporting Resources Line -->
-            <section class="pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3 text-xs">
-              <span class="text-faint">專業資料與審閱</span>
-              <div class="flex flex-wrap items-center gap-4 text-sub">
-                <button type="button" data-res-jump="theory" class="hover:text-accent-700">專業理論</button>
-                <button type="button" data-res-jump="assessment" class="hover:text-accent-700">評量工具</button>
-                <button type="button" data-res-jump="case" class="hover:text-accent-700">臨床案例與研究</button>
-                <button type="button" data-res-jump="source" class="hover:text-accent-700">專業依據與參考資料</button>
-                <button type="button" data-res-jump="version" class="hover:text-accent-700">版本與審閱</button>
+                <!-- Step 4 -->
+                <div class="map-card" style="border-top:4px solid #334155;">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                      <span class="map-step-badge" style="background:#F1F5F9;color:#334155;border-color:#CBD5E1;">步驟 ④｜查理論、案例與文獻</span>
+                      <span class="text-xs" style="color:var(--ink-muted);">背後依據與真實個案？</span>
+                    </div>
+                    <h3 class="text-lg font-bold" style="color:var(--ink-main);">13 個 OT 理論、真實文獻案例與評估工具</h3>
+                    <p class="text-xs sm:text-sm mt-1.5 leading-relaxed" style="color:var(--ink-sub);">對照 OTPF-4、ICF、PEO、CO-OP、MOHO、Lifestyle Redesign 等理論觀點，並查閱已發表真實臨床案例與參考來源。</p>
+                    <div class="mt-3 flex flex-wrap gap-1.5 text-xs" style="color:var(--ink-sub);">
+                      <span class="px-2 py-0.5 rounded bg-[#F3EFE7] border border-[#E4DDD0]">13 個職能治療理論</span>
+                      <span class="px-2 py-0.5 rounded bg-[#F3EFE7] border border-[#E4DDD0]">真實 PMC 文獻案例</span>
+                      <span class="px-2 py-0.5 rounded bg-[#F3EFE7] border border-[#E4DDD0]">11 項評估參考</span>
+                    </div>
+                  </div>
+                  <div class="mt-5 pt-3.5 border-t border-slate-100">
+                    <button type="button" data-nav-view="RESOURCES" class="w-full py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-white bg-slate-800 hover:bg-slate-900 transition">查閱理論、案例與文獻 →</button>
+                  </div>
+                </div>
               </div>
-            </section>
+            </div>
           </div>
         `;
       }
 
-      // --- 1. 「看生活」: Broadening Life Horizon (5 Life Ranges + OTPF-4 Lens) ---
       function renderLifeView() {
-        const domains = BY_TYPE.domain || [];
-        const allActs = BY_TYPE.activity || [];
-        const isLife5 = state.lifeLens === 'LIFE5';
-
         return `
           <div class="space-y-6">
-            <div class="flex flex-wrap items-end justify-between gap-3">
-              <div class="space-y-1">
-                <div class="text-xs font-bold text-accent-700">看生活</div>
-                <h2 class="text-xl sm:text-2xl font-bold text-ink">這位患者還有哪些生活可以開發？</h2>
-              </div>
-              <div class="inline-flex rounded-lg bg-white border border-line p-0.5 text-xs">
-                <button type="button" data-life-lens="LIFE5" class="px-3 py-1 rounded-md font-medium ${isLife5 ? 'bg-accent-700 text-white' : 'text-sub hover:text-ink'}">五大生活範圍</button>
-                <button type="button" data-life-lens="OTPF" class="px-3 py-1 rounded-md font-medium ${!isLife5 ? 'bg-accent-700 text-white' : 'text-sub hover:text-ink'}">OTPF-4 九大領域</button>
-              </div>
+            <div class="space-y-1.5">
+              <div class="text-xs font-bold" style="color:var(--accent);">① 找盲區</div>
+              <h2 class="text-xl sm:text-2xl font-bold text-ink">這位患者還有哪些生活可以開發？</h2>
+              <p class="text-sm sm:text-[15px] text-sub leading-7">許多活動目前「沒有在做」，不見得是身體完全做不到，而是忽略了不同程度的參與方式或環境與協助門檻。</p>
             </div>
 
             <!-- 4 Reflective Questions -->
-            <div class="bg-card rounded-xl border border-line p-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-sub">
-              <div>· 患者目前有哪些生活活動？</div>
-              <div>· 哪些事情已經很久沒有參與？</div>
-              <div>· 哪些活動即使能力未恢復，也有機會先參與？</div>
-              <div>· 有沒有忽略他的家庭責任、興趣與原本角色？</div>
+            <div class="bg-card rounded-2xl border border-line p-5 space-y-2.5">
+              <div class="text-xs font-bold" style="color:var(--ink-muted);">先問自己這 4 個問題</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-sub">
+                <div class="p-3 rounded-xl bg-canvas border border-line/70">1. 患者目前每天實際在做哪些生活活動？</div>
+                <div class="p-3 rounded-xl bg-canvas border border-line/70">2. 哪些事情已經很久沒有參與、默默被家人接手了？</div>
+                <div class="p-3 rounded-xl bg-canvas border border-line/70">3. 哪些活動即使能力還沒恢復，也能先從「選擇／部分步驟」參與？</div>
+                <div class="p-3 rounded-xl bg-canvas border border-line/70">4. 有沒有忽略他原本在乎的家庭責任、興趣與生活角色？</div>
+              </div>
             </div>
 
             <!-- Different Degrees of Participation Ideas -->
-            <details open class="bg-card rounded-2xl border border-line overflow-hidden">
-              <summary class="px-5 py-3.5 cursor-pointer flex items-center justify-between gap-2 hover:bg-canvas/50 select-none">
-                <div class="flex items-baseline gap-2">
-                  <span class="text-sm font-bold text-ink">即使能力有限，仍可開發的不同參與方式</span>
-                  <span class="text-[11px] text-faint hidden sm:inline">避免目標只侷限在基本自理</span>
+            <section class="bg-card rounded-2xl border border-line overflow-hidden">
+              <div class="px-5 py-4 border-b border-line flex flex-wrap items-baseline justify-between gap-2" style="background:var(--accent-soft);">
+                <div>
+                  <h3 class="text-base font-bold" style="color:var(--ink-main);">即使能力有限，仍可開發的不同參與程度</h3>
+                  <p class="text-xs mt-0.5" style="color:var(--ink-sub);">不要把「完全獨立」當成唯一目標；點選任一活動可直接看詳細拆解與替代做法</p>
                 </div>
-                <span class="chev text-faint text-xs">▾</span>
-              </summary>
-              <div class="border-t border-line divide-y divide-line text-xs">
+              </div>
+              <div class="divide-y divide-line text-xs sm:text-sm">
                 ${PARTICIPATION_IDEAS.map(row => `
-                  <div class="px-5 py-2.5 grid grid-cols-1 sm:grid-cols-12 gap-1.5 items-center hover:bg-canvas/40">
+                  <div class="px-5 py-3 grid grid-cols-1 sm:grid-cols-12 gap-1.5 items-center hover:bg-canvas/50">
                     <div class="sm:col-span-3">
-                      <button type="button" data-open-act="${row.actId}" class="font-bold text-accent-800 hover:underline">${esc(row.activity)} →</button>
+                      <button type="button" data-open-act="${row.actId}" class="font-bold hover:underline" style="color:var(--accent);">${esc(row.activity)} →</button>
                     </div>
-                    <div class="sm:col-span-9 text-sub">${esc(row.ways)}</div>
+                    <div class="sm:col-span-9 text-sub leading-relaxed">${esc(row.ways)}</div>
                   </div>
                 `).join('')}
               </div>
-            </details>
+            </section>
 
             <!-- Life Participation Gaps (7 Clinical Scenarios) -->
-            <details class="bg-card rounded-2xl border border-line overflow-hidden">
-              <summary class="px-5 py-3.5 cursor-pointer flex items-center justify-between gap-2 hover:bg-canvas/50 select-none">
-                <div class="flex items-baseline gap-2">
-                  <span class="text-sm font-bold text-ink">生活參與落差：沒在做，不一定是能力不足</span>
-                  <span class="text-[11px] text-faint hidden sm:inline">7 種臨床現況提醒</span>
-                </div>
-                <span class="chev text-faint text-xs">▾</span>
-              </summary>
-              <div class="border-t border-line divide-y divide-line text-xs sm:text-sm">
+            <section class="bg-card rounded-2xl border border-line overflow-hidden">
+              <div class="px-5 py-4 border-b border-line" style="background:var(--warm-soft);">
+                <h3 class="text-base font-bold" style="color:var(--ink-main);">生活參與落差：沒在做，不一定是能力不足</h3>
+                <p class="text-xs mt-0.5" style="color:var(--ink-sub);">這 7 種臨床現況常讓個案看起來「不能做」，其實卡在機會、環境、習慣或家屬過度代勞</p>
+              </div>
+              <div class="divide-y divide-line text-xs sm:text-sm">
                 ${PARTICIPATION_GAPS.map(g => `
-                  <div class="px-5 py-2.5 grid grid-cols-1 sm:grid-cols-12 gap-1.5">
+                  <div class="px-5 py-3 grid grid-cols-1 sm:grid-cols-12 gap-1.5">
                     <div class="sm:col-span-4 font-bold text-ink">${esc(g.state)}</div>
-                    <div class="sm:col-span-8 text-sub">${esc(g.angle)}</div>
+                    <div class="sm:col-span-8 text-sub leading-relaxed">${esc(g.angle)}</div>
                   </div>
                 `).join('')}
               </div>
-            </details>
+            </section>
 
-            ${isLife5 ? `
-              <div class="space-y-3">
-                ${domains.map(d => {
-                  const acts = allActs.filter(a => a.domain === d.id);
-                  const open = state.lifeExpandedDomain === d.id;
-                  return `
-                    <article class="bg-card rounded-2xl border ${open ? 'border-accent-700' : 'border-line'} overflow-hidden">
-                      <button type="button" data-toggle-life-dom="${esc(d.id)}" class="w-full text-left px-5 py-4 flex items-center justify-between gap-3 hover:bg-canvas/50">
-                        <div>
-                          <h3 class="text-base font-bold text-ink">${esc(d.title)}</h3>
-                          <p class="text-xs text-sub mt-0.5">${esc(d.content)}</p>
-                        </div>
-                        <svg class="w-4 h-4 text-faint shrink-0 transition-transform ${open ? 'rotate-180 text-accent-700' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-                      </button>
-                      <div class="px-5 pb-4 pt-2 border-t border-line/70 bg-canvas/30 flex flex-wrap items-center gap-2">
-                        ${(open ? acts : acts.slice(0, 4)).map(a => `
-                          <button type="button" data-open-act="${esc(a.id)}"
-                            class="px-3 py-1.5 rounded-lg bg-white border border-line quiet-hover text-sm text-ink">
-                            ${esc(a.title)} →
-                          </button>
-                        `).join('')}
-                        ${!open && acts.length > 4 ? `
-                          <button type="button" data-toggle-life-dom="${esc(d.id)}" class="text-xs font-semibold text-accent-700 hover:underline px-2 py-1">
-                            展開其餘 ${acts.length - 4} 項 ▾
-                          </button>
-                        ` : (open && acts.length > 4 ? `
-                          <button type="button" data-toggle-life-dom="${esc(d.id)}" class="text-xs text-faint hover:text-ink px-2 py-1">
-                            收合清單 ▴
-                          </button>
-                        ` : '')}
-                      </div>
-                    </article>
-                  `;
-                }).join('')}
-              </div>
-              <p class="text-xs text-faint">五個生活範圍可同時發展，並非能力階梯；參與不等於身體獨立。</p>
-            ` : `
-              <div class="space-y-4">
-                <div class="flex flex-wrap gap-1.5">
-                  ${OTPF_DOMAINS.map(d => `
-                    <button type="button" data-life-otpf="${esc(d.key)}" class="px-3 py-1.5 rounded-lg text-xs border ${state.lifeOtpfFilter === d.key ? 'bg-ink text-white border-ink' : 'bg-white text-sub border-line hover:text-ink'}">${esc(d.key)}</button>
-                  `).join('')}
-                </div>
-                <div class="bg-card rounded-2xl border border-line divide-y divide-line overflow-hidden">
-                  ${(() => {
-                    const dom = OTPF_DOMAINS.find(d => d.key === state.lifeOtpfFilter) || OTPF_DOMAINS[0];
-                    return (dom.subcats || []).map(sc => `
-                      <div class="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div class="text-sm font-bold text-ink shrink-0">${esc(sc.name)}</div>
-                        <div class="flex flex-wrap gap-1.5">
-                          ${sc.acts.length ? sc.acts.map(aid => NODE_MAP[aid] ? `
-                            <button type="button" data-open-act="${esc(aid)}" class="px-3 py-1 rounded-lg bg-canvas border border-accent-200 text-accent-800 font-medium quiet-hover text-xs">${esc(NODE_MAP[aid].title)}</button>
-                          ` : '').join('') : `<span class="text-xs text-faint px-2.5 py-1 rounded-lg bg-canvas border border-dashed border-line">OTPF-4 正式子類別（尚待補充專屬活動）</span>`}
-                        </div>
-                      </div>
-                    `).join('');
-                  })()}
-                </div>
-              </div>
-            `}
+            <div class="flex justify-end">
+              <button type="button" data-nav-view="ACTIVITY_BROWSE" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition" style="background:var(--accent);">下一步：進入「② 選活動」瀏覽 55 項日常活動 →</button>
+            </div>
           </div>
         `;
       }
 
-      // --- 2. 「看活動」: 5 Fixed Angles on ONE Page (Inline Expand, Zero Tab Hopping!) ---
-      
       function renderActivityBrowseView() {
         const domains = BY_TYPE.domain || [];
         const allActs = BY_TYPE.activity || [];
-        const popularIds = ['L13', 'L11', 'L08', 'L07', 'L10', 'L14', 'L16', 'L20', 'L30', 'L36', 'L47'];
+        const isLife5 = state.lifeLens === 'LIFE5';
+        const popularIds = ['L13', 'L11', 'L08', 'L07', 'L10', 'L14', 'L16', 'L20', 'L30', 'L36', 'L41', 'L47'];
+
         return `
-          <div class="space-y-7">
+          <div class="space-y-6">
             <div class="space-y-1.5">
-              <div class="text-xs font-bold text-accent-700">看活動</div>
-              <h2 class="text-xl sm:text-2xl font-bold text-ink">這件事情還可以怎麼做、怎麼練？</h2>
-              <p class="text-sm sm:text-[15px] text-sub leading-7">依五個生活範圍瀏覽全部 55 項生活活動，或從常見活動直接開始閱讀。</p>
+              <div class="text-xs font-bold" style="color:var(--warm);">② 選活動</div>
+              <h2 class="text-xl sm:text-2xl font-bold text-ink">55 項日常活動總覽：這件事還可以怎麼做、怎麼練？</h2>
+              <p class="text-sm sm:text-[15px] text-sub leading-7">可從常用活動直接點入，或在下方自由切換「五大生活範圍」或「OTPF-4 九大領域」兩種分類方式查找。</p>
             </div>
 
             <!-- Popular Activities Quick Row -->
-            <div class="bg-card rounded-2xl border border-line p-5 space-y-2.5">
-              <div class="text-xs font-bold text-faint">常用活動</div>
+            <div class="bg-card rounded-2xl border border-line p-4 sm:p-5 space-y-2.5">
+              <div class="text-xs font-bold text-faint">高頻常用活動</div>
               <div class="flex flex-wrap gap-2">
                 ${popularIds.map(id => NODE_MAP[id] ? `
                   <button type="button" data-open-act="${esc(id)}"
-                    class="px-3 py-1.5 rounded-lg bg-canvas border border-line quiet-hover text-sm text-ink font-medium">
+                    class="px-3 py-1.5 rounded-lg bg-canvas border border-line quiet-hover text-xs sm:text-sm text-ink font-medium">
                     ${esc(NODE_MAP[id].title)} →
                   </button>
                 ` : '').join('')}
               </div>
             </div>
 
-            <!-- Browse by 5 Life Ranges (Featured examples visible + expandable full group list) -->
+            <!-- Direct View Switcher RIGHT ABOVE the 55-activity list so clicking immediately changes what you see -->
             <div class="space-y-3">
-              ${domains.map(d => {
-                const acts = allActs.filter(a => a.domain === d.id);
-                const preview = acts.slice(0, 5);
-                const rest = acts.slice(5);
-                return `
-                  <section class="bg-card rounded-2xl border border-line p-5 space-y-3">
-                    <div class="space-y-0.5">
-                      <h3 class="text-base font-bold text-ink">${esc(d.title)}</h3>
-                      <p class="text-xs sm:text-sm text-sub">${esc(d.content)}</p>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                      ${preview.map(a => `
-                        <button type="button" data-open-act="${esc(a.id)}"
-                          class="px-3 py-1.5 rounded-lg bg-canvas border border-line quiet-hover text-sm text-ink">
-                          ${esc(a.title)} →
-                        </button>
-                      `).join('')}
-                    </div>
-                    ${rest.length ? `
-                      <details class="pt-1">
-                        <summary class="cursor-pointer text-xs font-semibold text-accent-700 hover:underline select-none inline-flex items-center gap-1">
-                          <span>展開同組其餘 ${rest.length} 項活動</span>
-                          <span class="chev">▾</span>
-                        </summary>
-                        <div class="pt-3 flex flex-wrap gap-2">
-                          ${rest.map(a => `
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <div class="text-sm font-bold text-ink">${isLife5 ? '依「五大生活範圍」瀏覽（共 55 項）' : '依「OTPF-4 九大職能領域」瀏覽（共 55 項）'}</div>
+                <div class="inline-flex rounded-xl bg-white border border-line p-1 text-xs shadow-sm">
+                  <button type="button" data-life-lens="LIFE5" class="px-3.5 py-1.5 rounded-lg font-semibold transition ${isLife5 ? 'text-white' : 'text-sub hover:text-ink'}" style="${isLife5 ? 'background:var(--accent);' : ''}">依五大生活範圍</button>
+                  <button type="button" data-life-lens="OTPF" class="px-3.5 py-1.5 rounded-lg font-semibold transition ${!isLife5 ? 'text-white' : 'text-sub hover:text-ink'}" style="${!isLife5 ? 'background:var(--accent);' : ''}">依 OTPF-4 九大領域</button>
+                </div>
+              </div>
+
+              ${isLife5 ? `
+                <div class="space-y-3">
+                  ${domains.map(d => {
+                    const acts = allActs.filter(a => a.domain === d.id);
+                    return `
+                      <section class="bg-card rounded-2xl border border-line p-5 space-y-3">
+                        <div class="flex flex-wrap items-baseline justify-between gap-2">
+                          <div>
+                            <h3 class="text-base font-bold text-ink">${esc(d.title)}</h3>
+                            <p class="text-xs sm:text-sm text-sub mt-0.5">${esc(d.content)}</p>
+                          </div>
+                          <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-canvas border border-line text-sub">${acts.length} 項</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                          ${acts.map(a => `
                             <button type="button" data-open-act="${esc(a.id)}"
-                              class="px-3 py-1.5 rounded-lg bg-canvas border border-line quiet-hover text-sm text-ink">
+                              class="px-3 py-1.5 rounded-lg bg-canvas border border-line quiet-hover text-xs sm:text-sm text-ink">
                               ${esc(a.title)} →
                             </button>
                           `).join('')}
                         </div>
-                      </details>
-                    ` : ''}
-                  </section>
-                `;
-              }).join('')}
+                      </section>
+                    `;
+                  }).join('')}
+                </div>
+              ` : `
+                <div class="space-y-4">
+                  <div class="flex flex-wrap gap-1.5">
+                    ${OTPF_DOMAINS.map(od => {
+                      const active = state.lifeOtpfDomain === od.key;
+                      return `<button type="button" data-life-otpf="${esc(od.key)}" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition ${active ? 'text-white border-transparent' : 'bg-white border-line text-sub hover:border-[#2B5D5A]'}" style="${active ? 'background:var(--accent);' : ''}">${esc(od.title)}</button>`;
+                    }).join('')}
+                  </div>
+                  ${(() => {
+                    const cur = OTPF_DOMAINS.find(x => x.key === state.lifeOtpfDomain) || OTPF_DOMAINS[0];
+                    return `
+                      <section class="bg-card rounded-2xl border border-line overflow-hidden">
+                        <div class="px-5 py-4 border-b border-line" style="background:var(--bg-tint);">
+                          <h3 class="text-base font-bold text-ink">${esc(cur.title)}</h3>
+                          <p class="text-xs sm:text-sm text-sub mt-0.5">${esc(cur.desc || '')}</p>
+                        </div>
+                        <div class="divide-y divide-line">
+                          ${(cur.subcats || []).map(sc => `
+                            <div class="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                              <div class="text-sm font-bold text-ink shrink-0">${esc(sc.name)}</div>
+                              <div class="flex flex-wrap gap-1.5">
+                                ${sc.acts.length ? sc.acts.map(aid => NODE_MAP[aid] ? `
+                                  <button type="button" data-open-act="${esc(aid)}" class="px-3 py-1 rounded-lg bg-canvas border border-line quiet-hover text-xs sm:text-sm text-ink font-medium">${esc(NODE_MAP[aid].title)} →</button>
+                                ` : '').join('') : `<span class="text-xs text-faint px-2.5 py-1 rounded-lg bg-canvas border border-dashed border-line">可由鄰近生活活動延伸調整</span>`}
+                              </div>
+                            </div>
+                          `).join('')}
+                        </div>
+                      </section>
+                    `;
+                  })()}
+                </div>
+              `}
             </div>
           </div>
         `;
@@ -1582,6 +1603,51 @@
                 `;
               }).join('')}
             </div>
+
+            <!-- Concrete Home Environment Specs & High-Omission Practical Protocols -->
+            <section class="bg-white border rounded-2xl p-5 sm:p-6 space-y-5 mt-6" style="border-color:var(--line);">
+              <div>
+                <span class="inline-block text-[11.5px] font-bold px-2.5 py-0.5 rounded-full mb-2" style="background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);">實務規格補強</span>
+                <h2 class="text-lg font-bold" style="color:var(--ink-main);">居家環境安全改造實測規格與高遺漏生活場景做法</h2>
+                <p class="text-xs sm:text-sm mt-1" style="color:var(--ink-sub);">除了大原則，以下是臨床衛教最常被問到的具體尺寸、動線與容易漏掉的生活場景實操步驟。</p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-[13px]">
+                <div class="rounded-xl border p-4 space-y-2" style="background:var(--bg-tint);border-color:var(--line);">
+                  <h3 class="text-sm font-bold" style="color:var(--accent);">浴室與夜間如廁改造規格</h3>
+                  <ul class="space-y-1.5 text-slate-700 leading-relaxed list-disc pl-4">
+                    <li><strong>馬桶側邊 L 型扶手：</strong>水平段約離地 <strong>70–75 cm</strong>（依坐姿肘高微調），垂直段輔助起身借力。</li>
+                    <li><strong>淋浴區配置：</strong>可調高度且有排水孔的洗澡椅＋手持花灑＋<strong>長柄撥桿式水龍頭</strong>（前臂一撥即開，免扭轉）。</li>
+                    <li><strong>夜間如廁動線：</strong>床緣到廁所加裝低位感應地燈，降低半夜視空間失衡與跌倒風險。</li>
+                  </ul>
+                </div>
+
+                <div class="rounded-xl border p-4 space-y-2" style="background:var(--bg-tint);border-color:var(--line);">
+                  <h3 class="text-sm font-bold" style="color:var(--accent);">臥室轉位與廚房坐姿工作三角</h3>
+                  <ul class="space-y-1.5 text-slate-700 leading-relaxed list-disc pl-4">
+                    <li><strong>床面高度與輪椅角度：</strong>坐床緣時雙腳平踏地面、膝蓋約 <strong>90°（略高 2–3 cm 更省力）</strong>；輪椅與床夾角 <strong>30–45°</strong>，永遠從健側切入轉位。</li>
+                    <li><strong>廚房坐姿工作三角：</strong>電鍋、飲水機、常用碗筷移至腰部至胸口高度（免彎腰、免墊腳），檯面固定防滑墊（Dycem）或 L 型止滑角框。</li>
+                    <li><strong>熱鍋安全動線：</strong>改用雙耳輕量鍋，以「推滑」代替單手端起。</li>
+                  </ul>
+                </div>
+
+                <div class="rounded-xl border p-4 space-y-2" style="background:var(--warm-soft);border-color:var(--warm-line);">
+                  <h3 class="text-sm font-bold" style="color:var(--warm);">高遺漏場景：親密伴侶生活（L41）與返工調整（L47）</h3>
+                  <ul class="space-y-1.5 text-slate-700 leading-relaxed list-disc pl-4">
+                    <li><strong>親密與伴侶生活：</strong>採側躺體位（患側在下或以枕頭支撐患側肩與骨盆，減少張力誘發）、事前排空膀胱並避開高疲勞時段；心血管安全界線先與主治醫師確認。</li>
+                    <li><strong>返回原工作與職務再設計：</strong>拆解通勤耗能、單手輸入速度、連續專注時數三大瓶頸；爭取先半天或每週 3 天漸進試工，搭配語音輸入、單手鍵盤配置或降噪耳機。</li>
+                  </ul>
+                </div>
+
+                <div class="rounded-xl border p-4 space-y-2" style="background:var(--warm-soft);border-color:var(--warm-line);">
+                  <h3 class="text-sm font-bold" style="color:var(--warm);">跨障礙整合：外出用餐與社區辦事（合併失語／偏盲）</h3>
+                  <ul class="space-y-1.5 text-slate-700 leading-relaxed list-disc pl-4">
+                    <li><strong>失語症溝通萬用卡：</strong>預印「我有失語症，請給我多一點時間」、過敏史與常用點餐句，搭配手機菜單照片指認，降低外出退縮。</li>
+                    <li><strong>半側偏盲掃視習慣：</strong>過路口、搭捷運與賣場轉角固定先往盲側大角度轉頭 <strong>45° 以上</strong>確認後再邁步。</li>
+                  </ul>
+                </div>
+              </div>
+            </section>
           </div>
         `;
       }
@@ -1767,23 +1833,27 @@
       }
 
       function renderScratchpad() {
-        document.getElementById('clearScratchpadBtn').textContent = state.confirmClearPending ? '確認清空' : '清空';
-        document.getElementById('scratchpadBody').innerHTML = `
-          <div class="space-y-4 text-xs"><div class="p-2.5 rounded-lg bg-amber-50/80 border border-amber-200 text-amber-950 text-[11px] leading-relaxed">僅儲存於本機瀏覽器，請勿輸入可識別個案身分的個資（如姓名、病歷號）。</div>
-            <div class="space-y-1">
-              <label for="scratchGoalInput" class="font-bold text-ink">生活目標</label>
-              <input id="scratchGoalInput" type="text" value="${esc(state.scratchpad.goal)}" placeholder="簡要紀錄..." class="w-full px-3 py-2 bg-canvas border border-line rounded-lg focus:outline-none focus:border-accent-700" />
-            </div>
+        const clr = document.getElementById('clearScratchpadBtn');
+        if (clr) clr.textContent = state.confirmClearPending ? '再點一次確認清空' : '清空全部';
+        const body = document.getElementById('scratchpadBody');
+        if (!body) return;
+        body.innerHTML = `
+          <div class="space-y-4 text-xs">
             <div class="space-y-2">
-              <div class="font-bold text-ink">活動紀錄（${state.scratchpad.activities.length}・單項不加總）</div>
-              ${state.scratchpad.activities.length === 0 ? `<div class="p-3 rounded-lg border border-dashed border-line text-faint text-center">尚無活動</div>` : state.scratchpad.activities.map(item => {
-                const n = NODE_MAP[item.id] || { id: item.id, title: item.id };
-                return `<div class="bg-canvas rounded-lg p-3 border border-line space-y-2"><div class="flex justify-between"><button type="button" data-open-act="${esc(n.id)}" class="font-bold text-ink hover:text-accent-700">${esc(n.title)}</button><button type="button" data-remove-scratch-act="${esc(n.id)}" class="text-faint hover:text-rose-700">移除</button></div><select data-scratch-assist="${esc(n.id)}" class="w-full bg-white border border-line rounded px-2 py-1 text-ink">${ASSISTANCE_LEVELS.map(o => `<option value="${esc(o.code)}" ${item.assist === o.code ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select></div>`;
-              }).join('')}
+              <div class="font-bold text-ink">已加入的重點項目（${state.scratchpad.activities.length}）</div>
+              ${state.scratchpad.activities.length === 0
+                ? `<div class="p-5 rounded-xl border border-dashed border-line text-faint text-center leading-relaxed">目前還沒有加入任何重點。<br>瀏覽活動時點「＋ 加入筆記」，就會收在這裡方便複習。</div>`
+                : state.scratchpad.activities.map(item => {
+                    const n = NODE_MAP[item.id] || { id: item.id, title: item.id };
+                    return `<div class="bg-canvas rounded-xl p-3 border border-line flex items-start justify-between gap-2">
+                      <button type="button" data-open-act="${esc(n.id)}" class="font-bold text-left text-ink hover:text-[#2B5D5A]">${esc(n.title)}</button>
+                      <button type="button" data-remove-scratch-act="${esc(n.id)}" class="text-faint hover:text-rose-700 shrink-0">移除</button>
+                    </div>`;
+                  }).join('')}
             </div>
-            <div class="space-y-1">
-              <label for="scratchNotesInput" class="font-bold text-ink">觀察與方法構想</label>
-              <textarea id="scratchNotesInput" rows="5" class="w-full px-3 py-2 bg-canvas border border-line rounded-lg focus:outline-none focus:border-accent-700">${esc(state.scratchpad.notes)}</textarea>
+            <div class="space-y-1.5">
+              <label for="scratchNotesInput" class="font-bold text-ink">隨手補充（選填，加入新條目不會覆蓋這裡）</label>
+              <textarea id="scratchNotesInput" rows="5" placeholder="例：下次家訪量浴室扶手高度、確認個案早餐願意先自己做哪一步..." class="w-full px-3 py-2 bg-canvas border border-line rounded-xl focus:outline-none focus:border-[#2B5D5A]">${esc(state.scratchpad.notes)}</textarea>
             </div>
           </div>
         `;
@@ -1793,9 +1863,9 @@
       // 8. EVENTS
       // =========================================================================
       function closeMobileMenu() {
-        const m = document.getElementById('mobileUtilMenu');
+        const m = document.getElementById('mobileNavDrawer');
         const b = document.getElementById('mobileMenuToggleBtn');
-        if (m) m.classList.add('hidden');
+        if (m) m.classList.remove('open');
         if (b) b.setAttribute('aria-expanded', 'false');
       }
 
@@ -1884,60 +1954,10 @@
           });
           return;
         }
-        if (btn.id === 'exitSearchBtn') {
-          const si = document.getElementById('globalSearchInput');
-          if (si) si.value = '';
-          const cb = document.getElementById('clearSearchBtn');
-          if (cb) cb.classList.add('hidden');
-          state.searchQuery = '';
-          state.activeView = state.prevView || 'HOME';
-          renderMain();
-          return;
-        }
-        if (btn.dataset.addScratchAct) {
-          const id = btn.dataset.addScratchAct;
-          if (!state.scratchpad.activities.some(x => x.id === id)) {
-            state.scratchpad.activities.push({ id, assist: '未評估' });
-            saveScratchpad();
-            btn.textContent = '已記';
-            btn.className = 'px-3 py-1.5 rounded-lg border text-xs border-accent-700 text-accent-800 bg-accent-50';
-            showToast('已加入筆記');
-          } else {
-            showToast('已在筆記中');
-          }
-          return;
-        }
-        if (btn.dataset.removeScratchAct) { state.scratchpad.activities = state.scratchpad.activities.filter(x => x.id !== btn.dataset.removeScratchAct); saveScratchpad(); renderScratchpad(); renderMain(); return; }
       });
-
-      document.addEventListener('change', (e) => {
-        if (e.target.dataset && e.target.dataset.scratchAssist) {
-          const item = state.scratchpad.activities.find(x => x.id === e.target.dataset.scratchAssist);
-          if (item) { item.assist = e.target.value; saveScratchpad(); }
-        }
-      });
-      document.addEventListener('input', (e) => {
-        if (e.target.id === 'scratchGoalInput') { state.scratchpad.goal = e.target.value; saveScratchpad(); }
-        else if (e.target.id === 'scratchNotesInput') { state.scratchpad.notes = e.target.value; saveScratchpad(); }
-      });
-
-      const si = document.getElementById('globalSearchInput');
-      const cb = document.getElementById('clearSearchBtn');
-      if (si) {
-        si.addEventListener('input', () => {
-          state.searchQuery = si.value;
-          if (state.searchQuery.trim()) { cb.classList.remove('hidden'); if (state.activeView !== 'SEARCH') state.prevView = state.activeView; state.activeView = 'SEARCH'; }
-          else { cb.classList.add('hidden'); state.activeView = state.prevView || 'HOME'; }
-          renderMain();
-        });
-      }
-      if (cb) cb.addEventListener('click', () => { si.value = ''; state.searchQuery = ''; cb.classList.add('hidden'); state.activeView = state.prevView || 'HOME'; renderMain(); });
 
       document.getElementById('brandHomeBtn').addEventListener('click', () => {
         closeMobileMenu();
-        if (si) si.value = '';
-        if (cb) cb.classList.add('hidden');
-        state.searchQuery = '';
         if (state.activeView !== 'HOME') {
           navigateTo(() => { state.activeView = 'HOME'; state.prevView = 'HOME'; });
         } else {
@@ -1945,35 +1965,22 @@
         }
       });
       document.getElementById('openBoundaryBtn').addEventListener('click', openBoundaryModal);
-      document.getElementById('footerBoundaryBtn').addEventListener('click', openBoundaryModal);
       document.getElementById('closeBoundaryModalBtn').addEventListener('click', closeBoundaryModal);
       document.getElementById('ackBoundaryBtn').addEventListener('click', closeBoundaryModal);
       document.getElementById('boundaryModal').addEventListener('click', (e) => { if (e.target.id === 'boundaryModal') closeBoundaryModal(); });
-      document.getElementById('footerResourcesBtn').addEventListener('click', () => {
-        navigateTo(() => { state.resTab = 'source'; state.activeView = 'RESOURCES'; state.prevView = 'RESOURCES'; });
-      });
       document.getElementById('footerVersionBtn').addEventListener('click', () => {
         navigateTo(() => { state.resTab = 'version'; state.activeView = 'RESOURCES'; state.prevView = 'RESOURCES'; });
       });
 
       const mobileMenuBtn = document.getElementById('mobileMenuToggleBtn');
-      const mobileMenuEl = document.getElementById('mobileUtilMenu');
+      const mobileMenuEl = document.getElementById('mobileNavDrawer');
       if (mobileMenuBtn && mobileMenuEl) {
         mobileMenuBtn.addEventListener('click', () => {
-          const isHidden = mobileMenuEl.classList.toggle('hidden');
+          const isOpen = mobileMenuEl.classList.toggle('open');
+          const isHidden = !isOpen;
           mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
         });
       }
-      const mBoundBtn = document.getElementById('mobileOpenBoundaryBtn');
-      if (mBoundBtn) mBoundBtn.addEventListener('click', () => { closeMobileMenu(); openBoundaryModal(); });
-      const mScratchBtn = document.getElementById('mobileOpenScratchpadBtn');
-      if (mScratchBtn) mScratchBtn.addEventListener('click', () => { closeMobileMenu(); openScratchpad(); });
-      const mResBtn = document.getElementById('mobileOpenResourcesBtn');
-      if (mResBtn) mResBtn.addEventListener('click', () => {
-        closeMobileMenu();
-        navigateTo(() => { state.resTab = 'source'; state.activeView = 'RESOURCES'; state.prevView = 'RESOURCES'; });
-      });
-
       document.getElementById('openScratchpadBtn').addEventListener('click', openScratchpad);
       document.getElementById('closeScratchpadBtn').addEventListener('click', closeScratchpad);
       document.getElementById('scratchpadBackdrop').addEventListener('click', closeScratchpad);
@@ -1989,18 +1996,18 @@
       });
 
       document.getElementById('copyScratchpadBtn').addEventListener('click', () => {
-        const lines = ['【中風後的生活重建 — 臨床思考筆記】'];
+        const lines = ['【中風後生活重建知識庫｜重點複習筆記】'];
         if (state.scratchpad.goal.trim()) lines.push(`目標：${state.scratchpad.goal.trim()}`);
         if (state.scratchpad.activities.length) {
           lines.push('\n活動（單項紀錄、不加總）：');
           state.scratchpad.activities.forEach(item => {
             const n = NODE_MAP[item.id] || { title: item.id };
             const opt = ASSISTANCE_LEVELS.find(o => o.code === item.assist);
-            lines.push(`- ${n.title}｜${opt ? opt.label : item.assist}`);
+            lines.push(`- ${n.title}`);
           });
         }
         if (state.scratchpad.notes.trim()) lines.push(`\n筆記：\n${state.scratchpad.notes.trim()}`);
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(lines.join('\n')).then(() => showToast('已複製')).catch(() => showToast('無法自動複製'));
+        const txt = lines.join('\n'); const doFallback = () => { const ta = document.createElement('textarea'); ta.value = txt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); showToast('已複製重點複習文字'); } catch(err) { showToast('無法自動複製'); } document.body.removeChild(ta); }; if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(() => showToast('已複製重點複習文字')).catch(doFallback); } else { doFallback(); }
       });
 
       document.addEventListener('keydown', (e) => {
@@ -2011,16 +2018,6 @@
       });
 
       
-      const sToggle = document.getElementById('searchToggleBtn');
-      const sBar = document.getElementById('collapsibleSearchBar');
-      if (sToggle && sBar && si) {
-        sToggle.addEventListener('click', () => {
-          const isHidden = sBar.classList.toggle('hidden');
-          sToggle.setAttribute('aria-expanded', String(!isHidden));
-          if (!isHidden) si.focus();
-        });
-      }
-
       // Browser Back/Forward support strictly synchronized with historyEntries (never triggered by hash jumps)
       window.addEventListener('popstate', (e) => {
         if (!e.state || typeof e.state.otHistoryIdx !== 'number') return;
